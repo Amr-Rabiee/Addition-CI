@@ -14,7 +14,7 @@
     const body = table.createTBody();
     for (const row of rows) {
       const line = body.insertRow();
-      for (const value of row) line.append(element("td", value ?? "no value", value === null ? "missing" : ""));
+      for (const value of row) line.append(element("td", value === null ? "no value" : pretty(value), value === null ? "missing" : ""));
     }
     return table;
   }

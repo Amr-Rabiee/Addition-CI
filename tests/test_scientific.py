@@ -65,9 +65,9 @@ class TestScientificFunctions(unittest.TestCase):
             "sin": "Invalid expression. Example: 2 + 3",
             "sin()": "Invalid expression. Example: 2 + 3",
             "!5": "Invalid expression. Example: 2 + 3",
-            "2 pi": "Invalid expression. Example: 2 + 3",
+            "pi 2": "Invalid expression. Example: 2 + 3",
             "2e5": "Invalid expression. Example: 2 + 3",
-            "sinx": "Invalid expression. Example: 2 + 3",
+            "sin x": "Invalid expression. Example: 2 + 3",
         }
         for expression, message in cases.items():
             with self.subTest(expression=expression):

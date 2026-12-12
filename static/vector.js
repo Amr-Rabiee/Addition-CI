@@ -17,7 +17,7 @@
   size.addEventListener("change", () => resize());
 
   function show(title, answer) {
-    if (answer.degrees) return [bigNumber(title, `${answer.degrees}\u00b0`), element("p", `${answer.radians} radians`)];
+    if (answer.degrees) return [bigNumber(title, `${answer.degrees}\u00b0`), element("p", `${pretty(answer.radians)} radians`)];
     if (answer.vector) return [bigNumber(title, `(${answer.vector.join(", ")})`)];
     return [bigNumber(title, answer.number)];
   }

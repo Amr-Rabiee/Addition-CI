@@ -12,6 +12,7 @@ A scientific and engineering calculator for the command line and the browser, bu
 
 - A `Calculator` class with `add()`, `subtract()`, `multiply()`, `divide()`, `modulo()`, `power()` and `square_root()`
 - Type a full expression such as `2 + 3`, `10 / 4`, `6 * 7`, `10 % 3`, `2 ^ 3` or `sqrt 9`
+- Write expressions the natural way: `2pi`, `2(3 + 4)`, `sin30`, `√9`, or `Ans` for the last result. If something is wrong, a hint says what to fix
 - Put several operations in one expression, with brackets: `2 * 3 / 2 + 5 - 1` or `2 * (3 + 4)`
 - Scientific functions, with angles in degrees or radians: `2 * sin(30) + 5!`
 - Draws the graph of a function such as `sin(x)` on the website, with zoom
@@ -68,7 +69,7 @@ Only successful calculations are added to the history, so a failed expression do
 1. Brackets
 2. Functions such as `sqrt` and `sin`, then `!`
 3. `^`, from right to left
-4. `*`, `/` and `%`, from left to right
+4. `*`, `/`, `%` and multiplication without a sign such as `2pi`, from left to right
 5. `+` and `-`, from left to right
 
 A sign belongs to the value after it, so `-2 ^ 2` is `4`. The expression is read by the `ExpressionParser` class, one method for each level. The functions themselves are methods of the `Calculator` class. The parser does not use Python's `eval()`, so typed text can never run as code.
@@ -115,7 +116,7 @@ The front end is HTML, CSS and JavaScript in `static/`. It runs in the browser a
 
 | Request | What it does |
 | --- | --- |
-| `POST /api/calculate` with `{"expression": "sin 30", "angle": "deg"}` | Returns `{"result": "0.5"}`, or `{"error": "..."}` with status 400 |
+| `POST /api/calculate` with `{"expression": "sin 30", "angle": "deg"}` | Returns `{"result": "0.5", "value": 0.5, "fraction": "1/2"}`, or `{"error": "..."}` with status 400 |
 | `POST /api/graph` with `{"expression": "x ^ 2", "start": -10, "end": 10}` | Returns the points to draw |
 | `POST /api/table` with `{"f": "x ^ 2", "g": "", "start": 0, "end": 5, "step": 1}` | Returns the rows of the table |
 | `POST /api/matrix` with `{"operation": "inverse", "a": [["1", "2"], ["3", "4"]]}` | Returns a matrix or a number |
@@ -165,6 +166,7 @@ python -m unittest discover -s tests -v
 | `tests/test_vector.py` | Tests for the vector operations |
 | `tests/test_equations.py` | Tests for the equation solver |
 | `tests/test_steps.py` | Tests for the steps of the solutions |
+| `tests/test_natural_input.py` | Tests for natural input, hints, `Ans` and fractions |
 | `tests/test_web.py` | Tests for the website: the front end files and the API |
 | `docs/SRS.md` | Software Requirements Specification for the calculator |
 | `docs/` | The documents listed below and the UML diagrams |

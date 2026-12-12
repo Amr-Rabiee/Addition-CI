@@ -30,7 +30,7 @@ async function callApi(path, data) {
   } catch {
     throw new Error("Cannot reach the server. Check your connection and try again.");
   }
-  if (answer.error) throw new Error(`Error: ${answer.error}`);
+  if (answer.error) throw new Error(answer.error);
   return answer;
 }
 
@@ -70,7 +70,7 @@ function readGrid(grid) {
 function bigNumber(name, value) {
   // Show a result such as det A = -2.
   const line = element("p", `${name} = `, "big");
-  line.append(element("strong", value));
+  line.append(element("strong", pretty(value)));
   return line;
 }
 
@@ -79,7 +79,7 @@ function makeMatrix(rows, split = 0) {
   const table = element("table", "", "matrix");
   for (const row of rows) {
     const line = table.insertRow();
-    row.forEach((value, column) => line.append(element("td", value, split && column === split ? "split" : "")));
+    row.forEach((value, column) => line.append(element("td", pretty(value), split && column === split ? "split" : "")));
   }
   return table;
 }

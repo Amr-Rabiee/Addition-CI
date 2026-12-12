@@ -22,6 +22,7 @@
   }
 
   const tidy = (number) => String(Number(number.toPrecision(6)));
+  const label = (number) => pretty(numberText(Number(number.toPrecision(6))));
 
   function showMessage(text, isError = false) {
     output.textContent = text;
@@ -58,7 +59,7 @@
       pen.strokeStyle = n === 0 ? colors.axis : colors.grid;
       pen.beginPath(); pen.moveTo(x, 0); pen.lineTo(x, height); pen.stroke();
       pen.fillStyle = colors.text;
-      if (n !== 0 && x > 20 && x < width - 20) pen.fillText(tidy(n * stepX), x, between(toScreenY(0) + 6, 6, height - 18));
+      if (n !== 0 && x > 20 && x < width - 20) pen.fillText(label(n * stepX), x, between(toScreenY(0) + 6, 6, height - 18));
     }
 
     const stepY = gridStep(view.top - view.bottom, height / 55);
@@ -69,7 +70,7 @@
       pen.strokeStyle = n === 0 ? colors.axis : colors.grid;
       pen.beginPath(); pen.moveTo(0, y); pen.lineTo(width, y); pen.stroke();
       pen.fillStyle = colors.text;
-      if (n !== 0 && y > 12 && y < height - 12) pen.fillText(tidy(n * stepY), between(toScreenX(0) + 7, 7, width - 60), y - 8);
+      if (n !== 0 && y > 12 && y < height - 12) pen.fillText(label(n * stepY), between(toScreenX(0) + 7, 7, width - 60), y - 8);
     }
   }
 
@@ -123,7 +124,7 @@
     try {
       const answer = await callApi("/api/graph", { expression, start, end, angle: unit });
       if (request !== latestRequest) return; // a newer graph was asked for
-      if (answer.points.every(([, y]) => y === null)) return showMessage("Error: This function has no values in this range", true);
+      if (answer.points.every(([, y]) => y === null)) return showMessage("This function has no values in this range.", true);
       points = answer.points;
       view = { left: start, right: end, ...heightOfView() };
       canvas.setAttribute("aria-label", `Graph of y = ${expression} for x from ${start} to ${end}`);
@@ -170,10 +171,10 @@
     const part = event.offsetX / canvas.clientWidth;
     const point = points[Math.min(Math.max(Math.round(part * (points.length - 1)), 0), points.length - 1)];
     if (point[1] === null) {
-      showMessage(`x = ${tidy(point[0])}, no value`);
+      showMessage(`x = ${label(point[0])}, no value`);
       draw();
     } else {
-      showMessage(`x = ${tidy(point[0])}, y = ${tidy(point[1])}`);
+      showMessage(`x = ${label(point[0])}, y = ${label(point[1])}`);
       draw(point);
     }
   });
