@@ -87,6 +87,7 @@ Out of scope for this version:
 - Issue #54 - Show the steps of a solution
 - Issue #57 - Arrange the website in a calmer layout
 - Issue #58 - Understand expressions as people write them
+- Issue #59 - Give the website a colorful design in light and dark
 - Technical documentation: `docs/TECHNICAL.md`. UML diagrams: `docs/uml/`.
 
 ### 1.5 Overview
