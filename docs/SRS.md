@@ -85,6 +85,8 @@ Out of scope for this version:
 - Issue #49 - Install the website as an app
 - Issue #50 - Write the technical documentation and the sprint log
 - Issue #54 - Show the steps of a solution
+- Issue #57 - Arrange the website in a calmer layout
+- Issue #58 - Understand expressions as people write them
 - Technical documentation: `docs/TECHNICAL.md`. UML diagrams: `docs/uml/`.
 
 ### 1.5 Overview
@@ -226,9 +228,9 @@ Notes:
 | FR-35 | The user shall be able to install the website as an app. The app shall open without a connection, and shall say that a calculation needs the server. | C | Issue #49 |
 | FR-36 | The website shall have a front end in separate HTML, CSS and JavaScript files, with calculator keys, keyboard input, a light and a dark theme, and a layout for phones. | S | Issue #29 |
 | FR-37 | The website shall show the steps of the solution of an equation, a system, a determinant, an inverse and a rank, when the user asks for them. | C | Issue #54 |
-| FR-38 | The system shall understand expressions as people write them: a multiplication without a sign (`2pi`, `2(3 + 4)`), a function without brackets (`sin30`), a missing last bracket (`sin(30`), and the symbols `×`, `÷`, `√`, `∛`, `π`, `²` and `³`. | S | Natural input |
-| FR-39 | The system shall accept `Ans` for the last result, with all its digits: `1 / 3`, then `Ans * 3`, returns `1`. | S | Natural input |
-| FR-40 | The website shall show a result as a fraction when it is a simple one, such as `1/3`. | C | Natural input |
+| FR-38 | The system shall understand expressions as people write them: a multiplication without a sign (`2pi`, `2(3 + 4)`), a function without brackets (`sin30`), a missing last bracket (`sin(30`), and the symbols `×`, `÷`, `√`, `∛`, `π`, `²` and `³`. | S | Issue #58 |
+| FR-39 | The system shall accept `Ans` for the last result, with all its digits: `1 / 3`, then `Ans * 3`, returns `1`. | S | Issue #58 |
+| FR-40 | The website shall show a result as a fraction when it is a simple one, such as `1/3`. | C | Issue #58 |
 
 ---
 
@@ -411,7 +413,7 @@ The web page looks like a calculator: a screen with the expression and the resul
 | FR-35 | #49 | `tests/test_web.py`, manual test on a phone |
 | FR-36 | #29 | `tests/test_web.py`, manual test on a computer and a phone screen |
 | FR-37 | #54 | `tests/test_steps.py`, `tests/test_web.py` |
-| FR-38, FR-39, FR-40 | Natural input | `tests/test_natural_input.py`, `tests/test_web.py` |
+| FR-38, FR-39, FR-40 | Issue #58 | `tests/test_natural_input.py`, `tests/test_web.py` |
 | NFR-02 | #1, #3 | `tests/test_cli.py` (every scenario ends with the calculator still running) |
 | NFR-04 | all | `.github/workflows/ci.yml` (job `test`) |
 | NFR-08 | #36 | `.github/workflows/ci.yml` (job `lint`) |
