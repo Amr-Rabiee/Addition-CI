@@ -1,41 +1,60 @@
+/* Every family of keys has its own color. The dark theme uses deeper versions of them. */
 :root {
   color-scheme: light;
-  --desk: #dde1e5;
-  --ink: #17191c;
-  --muted: #56606a;
-  --body: #f7f8f9;
-  --line: #c7cdd3;
-  --screen: #e6eadf;
-  --key: #ffffff;
-  --key-ink: #17191c;
-  --tool: #d3d9df;
-  --operator: #3a4149;
+  --desk: #f4eefc;
+  --ink: #24123f;
+  --muted: #6d5a8a;
+  --body: #ffffff;
+  --line: #e2d6f3;
+  --screen: #3a1d66;
+  --screen-ink: #ffffff;
+  --screen-muted: #cdb8ee;
+  --key: #f1eaf9;
+  --key-ink: #24123f;
+  --tool: #ffd9cf;
+  --tool-ink: #24123f;
+  --operator: #7a3ff2;
   --operator-ink: #ffffff;
-  --equals: #f5b90a;
-  --soft: #e9ecef;
+  --equals: #ff6b4a;
+  --equals-ink: #3b0d00;
+  --trig: #d3f2e4;
+  --trig-ink: #0b4a33;
+  --power: #d6e8ff;
+  --power-ink: #0d3c73;
+  --log: #ffeeb8;
+  --log-ink: #5a4100;
+  --on: #ffcf5c;
+  --on-ink: #24123f;
+  --soft: #f1eaf9;
   --error: #a3201a;
-  --curve: #1c62c4;
-  --edge: rgb(23 25 28 / .22);
-  --shadow: 0 1px 0 #fff inset, 0 24px 50px -18px rgb(23 25 28 / .38);
+  --screen-error: #ffb0a0;
+  --curve: #7a3ff2;
+  --focus: #2f7de1;
+  --shadow: 0 30px 60px -30px rgb(58 29 102 / .45);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --desk: #0e0f11;
-  --ink: #f1f3f4;
-  --muted: #9aa4ad;
-  --body: #1d2023;
-  --line: #363b41;
-  --screen: #121416;
-  --key: #31363b;
-  --key-ink: #f1f3f4;
-  --tool: #464d55;
-  --operator: #68727c;
-  --operator-ink: #ffffff;
-  --soft: #272b2f;
-  --error: #ff9a90;
-  --curve: #f5b90a;
-  --edge: rgb(0 0 0 / .55);
-  --shadow: 0 1px 0 #34393e inset, 0 24px 50px -18px #000;
+  --desk: #150b26;
+  --ink: #f5effd;
+  --muted: #b5a3d1;
+  --body: #23153a;
+  --line: #3d2b5c;
+  --screen: #0d0619;
+  --key: #38265a;
+  --key-ink: #f5effd;
+  --tool: #5c2b2a;
+  --tool-ink: #ffd9cf;
+  --trig: #14503a;
+  --trig-ink: #c4f5de;
+  --power: #1d4478;
+  --power-ink: #d4e7ff;
+  --log: #614a0c;
+  --log-ink: #ffeeb8;
+  --soft: #33224f;
+  --error: #ffb0a0;
+  --curve: #b794ff;
+  --focus: #8fc0ff;
+  --shadow: 0 30px 60px -30px #000;
 }
 
 * { box-sizing: border-box; }
@@ -48,98 +67,101 @@ body {
   grid-template: "header header" auto "nav main" 1fr "nav footer" auto / 13rem minmax(0, 1fr);
   background: var(--desk);
   color: var(--ink);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
 }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px solid #2f7de1; outline-offset: 2px; }
-h1 { font-size: 1.125rem; margin: 0; }
-h2 { font-size: 1.5rem; margin: 0 0 1.25rem; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+h1 { font-size: 1.3rem; font-weight: 800; margin: 0; }
+h2 { font-size: 1.6rem; font-weight: 800; margin: 0 0 1.25rem; }
 h3 { font-size: 1rem; margin: 0; }
 
 header { grid-area: header; display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.75rem; }
 main { grid-area: main; width: 100%; max-width: 70rem; padding: 1rem 1.75rem 2rem; }
 footer { grid-area: footer; padding: 1rem 1.75rem; color: var(--muted); font-size: .875rem; }
 footer a { color: inherit; }
-.theme { background: none; border: 1px solid var(--muted); border-radius: 8px; padding: .5rem .8rem; font-size: .875rem; }
+.theme { background: var(--body); border-radius: 99px; padding: .6rem 1rem; font-size: .875rem; font-weight: 600; }
 
 /* The modes: a list at the side, or a bar at the bottom of a phone. */
 nav { grid-area: nav; padding: 1rem .75rem 1rem 1.25rem; display: flex; flex-direction: column; gap: .3rem; }
-nav a { display: flex; align-items: center; gap: .8rem; padding: .75rem .9rem; border-radius: 10px; color: var(--muted); text-decoration: none; }
+nav a { display: flex; align-items: center; gap: .8rem; padding: .75rem 1.1rem; border-radius: 99px; color: var(--muted); font-weight: 600; text-decoration: none; }
 nav a:hover { color: var(--ink); }
-nav a[aria-current] { background: var(--body); color: var(--ink); font-weight: 700; }
+nav a[aria-current] { background: var(--operator); color: var(--operator-ink); }
 nav svg { width: 1.35rem; height: 1.35rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Shared parts */
 .mode { scroll-margin-top: 100vh; } /* a link to a mode, such as #graph, stays at the top of the page */
-.card, .answer-card, .history { background: var(--body); border-radius: 16px; padding: 1.25rem 1.4rem; }
+.card, .answer-card, .history { background: var(--body); border-radius: 28px; padding: 1.4rem 1.5rem; }
 .card-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.units { display: flex; width: fit-content; padding: 3px; border-radius: 8px; background: var(--soft); font-size: .8rem; }
-.angle { background: none; color: var(--muted); padding: .3rem .6rem; border-radius: 6px; }
-.angle[aria-pressed="true"] { background: var(--ink); color: var(--desk); font-weight: 700; }
+.units { display: flex; width: fit-content; padding: 3px; border-radius: 99px; background: var(--soft); font-size: .8rem; }
+.angle { background: none; color: var(--muted); padding: .3rem .65rem; border-radius: 99px; }
+.angle[aria-pressed="true"] { background: var(--on); color: var(--on-ink); font-weight: 700; }
 
 /* Calculate */
 #calculate { display: grid; grid-template-columns: minmax(0, 42rem) minmax(13rem, 1fr); gap: 1.75rem; align-items: start; }
-.calculator { background: var(--body); border-radius: 22px; padding: 1.4rem; box-shadow: var(--shadow); }
+.calculator { background: var(--body); border-radius: 36px; padding: 1.5rem; box-shadow: var(--shadow); }
 .screen {
+  --muted: var(--screen-muted);
+  --error: var(--screen-error);
   background: var(--screen);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: .75rem 1rem;
-  height: 11rem;
+  color: var(--screen-ink);
+  border-radius: 26px;
+  padding: 1rem 1.4rem;
+  height: 12.5rem;
   display: flex;
   flex-direction: column;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.screen:focus-within { border-color: var(--muted); }
 .status { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2rem; }
 .screen .units { background: none; padding: 0; }
 .memory { color: var(--muted); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .screen input { width: 100%; background: none; border: 0; padding: .25rem 0; text-align: right; font-size: 1.25rem; outline: 0; }
 .screen input::placeholder { color: var(--muted); opacity: 1; }
 .answer { flex: 1; min-height: 0; overflow: auto; display: flex; align-items: flex-end; gap: 1rem; }
-.fraction { flex: none; margin-bottom: .45rem; background: none; border: 1px solid var(--muted); border-radius: 8px; padding: .35rem .6rem; color: var(--ink); font-size: .8rem; }
+.fraction { flex: none; margin-bottom: .45rem; background: none; border: 1px solid var(--muted); border-radius: 99px; padding: .35rem .75rem; color: inherit; font-size: .8rem; }
 .answer p { margin: auto 0 0; width: 100%; overflow-wrap: anywhere; color: var(--muted); font-size: .875rem; }
-.answer strong { display: block; color: var(--ink); font-size: 2.75rem; line-height: 1.15; font-weight: 500; }
+.answer strong { display: block; color: var(--screen-ink); font-size: 2.75rem; line-height: 1.05; font-weight: 700; }
 .answer .stacked { display: grid; width: fit-content; margin-left: auto; text-align: center; font-size: 1.5rem !important; line-height: 1.1; }
 .stacked span + span { border-top: 2px solid; padding: 0 .4rem; }
 .answer .error { color: var(--error); font-size: 1rem; line-height: 1.35; }
 .busy .answer { opacity: .45; }
 
 .memory-keys { display: flex; justify-content: flex-end; gap: .25rem; margin: .7rem 0 .9rem; }
-.memory-keys button { background: none; color: var(--muted); padding: .45rem .8rem; border-radius: 8px; font-size: .875rem; }
+.memory-keys button { background: none; color: var(--muted); padding: .45rem .8rem; border-radius: 99px; font-size: .875rem; font-weight: 600; }
 .memory-keys button:hover { background: var(--soft); color: var(--ink); }
 
 .pads { display: grid; grid-template-columns: 3fr 4fr; gap: 2rem; }
 .keys { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 3.5rem; gap: .7rem; }
 .keys button {
-  border-radius: 12px;
+  border-radius: 99px;
   padding: 0;
   background: var(--key);
   color: var(--key-ink);
   font-size: 1.35rem;
-  box-shadow: 0 3px 0 var(--edge);
-  transition: transform .06s, box-shadow .06s, filter .12s;
+  font-weight: 600;
+  transition: transform .06s, filter .12s;
 }
 .keys sup { font-size: .68em; line-height: 0; }
-.keys .tool { background: var(--tool); font-size: 1.15rem; }
+.keys .tool { background: var(--tool); color: var(--tool-ink); font-size: 1.15rem; }
 .keys .operator { background: var(--operator); color: var(--operator-ink); }
-.keys .equals { background: var(--equals); color: #17191c; font-weight: 700; }
+.keys .equals { background: var(--equals); color: var(--equals-ink); font-weight: 700; }
 .keys .wide { grid-column: span 2; }
-.keys button:active, .keys button.pressed { transform: translateY(3px); box-shadow: 0 0 0 var(--edge); }
-@media (hover: hover) { .keys button:hover { filter: brightness(1.06); } [data-theme="light"] .keys button:not(.operator):hover { filter: brightness(.96); } }
+.keys button:active, .keys button.pressed { transform: scale(.95); }
+@media (hover: hover) { .keys button:hover { filter: brightness(1.12); } [data-theme="light"] .keys button:hover { filter: brightness(.96); } }
 
-/* Functions are flat and quiet, so the number keys stand out. */
+/* The functions: angles are green, powers and roots blue, logarithms yellow. */
 .functions { grid-template-columns: repeat(3, 1fr); }
-.keys.functions button { background: var(--soft); box-shadow: none; font-size: 1.05rem; }
-.keys.functions button:active { transform: none; background: var(--tool); }
-.keys.functions .shift { color: var(--muted); border: 1px solid var(--muted); background: none; }
-.keys.functions .shift[aria-pressed="true"] { background: var(--equals); border-color: var(--equals); color: #17191c; font-weight: 700; }
+.functions button { border-radius: 18px; background: var(--soft); font-size: 1.05rem; }
+.functions .trig { background: var(--trig); color: var(--trig-ink); }
+.functions .power { background: var(--power); color: var(--power-ink); }
+.functions .log { background: var(--log); color: var(--log-ink); }
+.functions .shift { background: var(--ink); color: var(--desk); }
+.functions .shift[aria-pressed="true"] { background: var(--on); color: var(--on-ink); }
 .calculator:not(.second) .two, .second .one { display: none; }
 
 .history { min-width: 0; }
-.history h2 { font-size: 1rem; margin: 0; }
+.history h2 { font-size: 1.05rem; margin: 0; }
 .clear { background: none; padding: .3rem 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; font-size: .875rem; }
 .history:has(.empty) .clear { display: none; }
 .history ul { list-style: none; margin: .7rem 0 0; padding: 0; max-height: 31rem; overflow: auto; scrollbar-width: thin; }
@@ -154,22 +176,22 @@ nav svg { width: 1.35rem; height: 1.35rem; flex: none; fill: none; stroke: curre
 .work { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 1.75rem; align-items: start; }
 .stack { display: grid; gap: 1.1rem; }
 .hint { color: var(--muted); margin: -.7rem 0 1.25rem; }
-.card input, .mode select { background: var(--desk); border: 1px solid var(--muted); border-radius: 8px; padding: .6rem .7rem; min-width: 0; }
+.card input, .mode select { background: var(--desk); border: 1px solid var(--muted); border-radius: 14px; padding: .65rem .8rem; min-width: 0; }
 .card .equation input, .card .grid input { padding-inline: .15rem; }
 .stack > label, .three label { display: grid; gap: .4rem; color: var(--muted); font-size: .9rem; }
 .stack > label input, .three input, .choice select { width: 100%; color: var(--ink); font-size: 1.05rem; }
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
-.go { background: var(--equals); color: #17191c; font-weight: 700; border-radius: 10px; padding: .8rem 1.4rem; }
+.go { background: var(--equals); color: var(--equals-ink); font-weight: 700; border-radius: 99px; padding: .8rem 1.4rem; }
 
 .size { display: flex; align-items: center; gap: .4rem; color: var(--muted); }
-.size select { padding: .35rem .5rem; color: var(--ink); }
+.size select { padding: .35rem .5rem; border-radius: 10px; color: var(--ink); }
 .grid { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: .6rem; margin-top: 1rem; }
 .grid input { width: 100%; text-align: center; font-size: 1.05rem; }
 .operations h3 { font-size: .9rem; font-weight: 400; color: var(--muted); margin-bottom: .6rem; }
 .operations > div { display: flex; flex-wrap: wrap; gap: .6rem; }
-.operations button, .small { background: var(--operator); color: var(--operator-ink); border-radius: 10px; padding: .7rem 1rem; min-width: 5rem; }
+.operations button, .small { background: var(--operator); color: var(--operator-ink); border-radius: 99px; padding: .7rem 1.1rem; min-width: 5rem; font-weight: 600; }
 .small { background: var(--soft); color: var(--ink); }
-.operations .current { box-shadow: 0 0 0 2px var(--body), 0 0 0 4px var(--equals); }
+.operations .current { box-shadow: 0 0 0 2px var(--desk), 0 0 0 5px var(--on); }
 
 .equations { display: grid; gap: .8rem; }
 .equation { display: flex; align-items: center; gap: .4rem; font-size: 1.05rem; white-space: nowrap; }
@@ -184,7 +206,7 @@ nav svg { width: 1.35rem; height: 1.35rem; flex: none; fill: none; stroke: curre
 .result .error { color: var(--error); font-size: 1.1rem; margin: 0; }
 .result p { margin: .4rem 0; }
 .big { font-size: 1.15rem; }
-.big strong { font-size: 2rem; font-weight: 500; overflow-wrap: anywhere; }
+.big strong { font-size: 2.2rem; font-weight: 700; overflow-wrap: anywhere; }
 .result table { border-collapse: collapse; width: 100%; }
 .result th, .result td { padding: .65rem 1rem; text-align: right; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .result th { color: var(--muted); font-weight: 400; }
@@ -206,14 +228,14 @@ nav svg { width: 1.35rem; height: 1.35rem; flex: none; fill: none; stroke: curre
 .fields input { width: 6rem; }
 .fields .function { flex: 1 1 14rem; font-size: 1.15rem; }
 .fields .function input { flex: 1; width: 100%; }
-.plot { position: relative; background: var(--body); border-radius: 16px; overflow: hidden; }
+.plot { position: relative; background: var(--body); border-radius: 28px; overflow: hidden; }
 .plot canvas { display: block; width: 100%; height: 27rem; cursor: crosshair; }
-.plot output { position: absolute; top: .9rem; right: 1rem; padding: .3rem .6rem; border-radius: 6px; background: var(--soft); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.plot output { position: absolute; top: .9rem; right: 1rem; padding: .35rem .8rem; border-radius: 99px; background: var(--soft); font-size: .875rem; font-variant-numeric: tabular-nums; }
 .plot output:empty { display: none; }
 .plot output.error { color: var(--error); font-size: 1rem; left: 1rem; }
 .zoom { position: absolute; right: 1rem; bottom: 1rem; display: grid; gap: .4rem; }
-.zoom button { width: 2.75rem; height: 2.75rem; border-radius: 10px; background: var(--operator); color: var(--operator-ink); font-size: 1.35rem; }
-.zoom .reset { font-size: .75rem; }
+.zoom button { width: 2.75rem; height: 2.75rem; border-radius: 99px; background: var(--operator); color: var(--operator-ink); font-size: 1.35rem; }
+.zoom .reset { font-size: .75rem; font-weight: 600; }
 
 /* Tablets and small laptops: the history and the results go below. */
 @media (max-width: 70rem) {
@@ -236,18 +258,17 @@ nav svg { width: 1.35rem; height: 1.35rem; flex: none; fill: none; stroke: curre
     padding: .35rem .35rem calc(.35rem + env(safe-area-inset-bottom));
     background: var(--body); border-top: 1px solid var(--line);
   }
-  nav a { flex: 1; min-width: 0; flex-direction: column; gap: .2rem; padding: .5rem 0; font-size: .7rem; }
-  nav a[aria-current] { background: var(--soft); }
+  nav a { flex: 1; min-width: 0; flex-direction: column; gap: .2rem; padding: .5rem 0; border-radius: 18px; font-size: .68rem; }
 
-  .calculator { padding: .9rem; border-radius: 18px; }
-  .screen { height: 9.75rem; padding: .5rem .8rem; }
+  .calculator { padding: .9rem; border-radius: 28px; }
+  .screen { height: 10.5rem; padding: .6rem 1.1rem; border-radius: 20px; }
   .memory-keys { justify-content: space-between; margin: .35rem 0; }
   .pads { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .keys { grid-auto-rows: 3.1rem; gap: .5rem; }
+  .keys { grid-auto-rows: 3rem; gap: .5rem; }
   /* Each group of three functions becomes one column. */
   .functions { grid-template: repeat(3, 2.5rem) / none; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .4rem; }
-  .keys.functions button { font-size: .95rem; border-radius: 10px; }
-  .card, .answer-card, .history { padding: 1rem; }
+  .functions button { font-size: .95rem; border-radius: 16px; }
+  .card, .answer-card, .history { padding: 1.1rem; border-radius: 22px; }
   .equation { gap: .25rem; font-size: 1rem; }
   .plot canvas { height: 20rem; }
   h2 { font-size: 1.3rem; margin-bottom: .9rem; }

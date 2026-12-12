@@ -195,6 +195,13 @@ function insert(text) {
   input.scrollLeft = input.scrollWidth;
 }
 
+function insertNumber(text) {
+  // A whole number after another value is multiplied by it, so 2 and then 10 ^ 3 is not 210 ^ 3.
+  if (finished) clearScreen();
+  const before = input.value.slice(0, input.selectionStart);
+  insert(/[\w.)!]\s*$/.test(before) ? ` * ${text}` : text);
+}
+
 function clearScreen() {
   input.value = "";
   forgetAnswer();
@@ -256,11 +263,12 @@ calculator.addEventListener("click", (event) => {
     delete: deleteLast,
     shift: () => setShift(!calculator.classList.contains("second")),
     "memory-clear": () => setMemory(null),
-    "memory-recall": () => { if (memory !== null) insert(numberText(memory)); },
+    "memory-recall": () => { if (memory !== null) insertNumber(numberText(memory)); },
     "memory-add": () => changeMemory(1),
     "memory-subtract": () => changeMemory(-1),
   };
-  if (key.dataset.insert) insert(key.dataset.insert);
+  if (key.dataset.insert === "10 ^ ") insertNumber(key.dataset.insert);
+  else if (key.dataset.insert) insert(key.dataset.insert);
   else actions[key.dataset.action]?.();
   if (key.classList.contains("two")) setShift(false); // 2nd works for one key
 });
