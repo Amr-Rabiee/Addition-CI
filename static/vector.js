@@ -22,12 +22,15 @@
     return [bigNumber(title, answer.number)];
   }
 
-  section.querySelector(".operations").addEventListener("click", (event) => {
-    const button = event.target.closest("button");
-    if (!button) return;
-    const request = { operation: button.dataset.operation, a: readGrid(grids.A), b: readGrid(grids.B) };
-    showResult(box, async () => show(button.textContent, await callApi("/api/vector", request)));
+  handleOperations(section, (operation, title) => {
+    const request = { operation, a: readGrid(grids.A), b: readGrid(grids.B) };
+    showResult(box, async () => show(title, await callApi("/api/vector", request)));
   });
 
-  resize({ A: [["1", "2", "3"]], B: [["4", "5", "6"]] });
+  const start = recall("vector") ?? { A: [["1", "2", "3"]], B: [["4", "5", "6"]] };
+  size.value = start.A[0].length;
+  resize(start);
+  const save = () => remember("vector", { A: readGrid(grids.A), B: readGrid(grids.B) });
+  section.addEventListener("input", save);
+  section.addEventListener("change", save);
 })();

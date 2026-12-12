@@ -15,9 +15,13 @@
     system4: { after: ["x +", "y +", "z +", "t =", ""], example: [["1", "1", "1", "1", "10"], ["1", "-1", "0", "0", "-1"], ["0", "1", "-1", "0", "-1"], ["0", "0", "1", "-1", "-1"]] },
   };
 
+  // The numbers of each kind, so they come back after a change or a refresh.
+  const saved = recall("equation") ?? { kind: "quadratic", numbers: {} };
+  const readBoxes = () => [...holder.children].map((line) => [...line.querySelectorAll("input")].map((cell) => cell.value));
+
   function showBoxes() {
     const { after, example } = kinds[choice.value];
-    holder.replaceChildren(...example.map((numbers, row) => {
+    holder.replaceChildren(...(saved.numbers[choice.value] ?? example).map((numbers, row) => {
       const line = element("div", "", "equation");
       numbers.forEach((number, column) => {
         const cell = element("input");
@@ -32,11 +36,19 @@
     }));
     box.replaceChildren();
   }
-  choice.addEventListener("change", showBoxes);
+  choice.addEventListener("change", () => {
+    showBoxes();
+    saved.kind = choice.value;
+    remember("equation", saved);
+  });
+  form.addEventListener("input", () => {
+    saved.numbers[choice.value] = readBoxes();
+    remember("equation", saved);
+  });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const a = [...holder.children].map((line) => [...line.querySelectorAll("input")].map((cell) => cell.value));
+    const a = readBoxes();
     const type = choice.value.startsWith("system") ? "system" : "polynomial";
     showResult(box, async () => {
       const { solutions, steps } = await callApi("/api/equation", { type, a });
@@ -44,5 +56,6 @@
     });
   });
 
+  choice.value = saved.kind;
   showBoxes();
 })();

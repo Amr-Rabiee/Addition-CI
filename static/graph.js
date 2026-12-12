@@ -1,21 +1,26 @@
 // Draws the graph of a function, such as y = sin(x), on a canvas.
 // The Python API in web.py calculates the points. This file only draws them.
 (() => {
-  const section = document.querySelector(".graph");
+  const section = document.querySelector("#graph");
   const form = section.querySelector("form");
   const canvas = section.querySelector("canvas");
   const output = section.querySelector("output");
   const pen = canvas.getContext("2d");
 
-  // A range that shows a few waves of sin(x) in each angle unit.
-  const usualRange = { deg: [-360, 360], rad: [-10, 10] };
-  let unit = "deg";
+  let unit = angle;
+  let ownRange = recall("graph")?.ownRange ?? false; // true after the user writes a range or zooms
   let points = [];
   let view = null; // the part of the plane on the screen: { left, right, bottom, top }
   let latestRequest = 0;
 
   const toScreenX = (x) => ((x - view.left) / (view.right - view.left)) * canvas.clientWidth;
   const toScreenY = (y) => ((view.top - y) / (view.top - view.bottom)) * canvas.clientHeight;
+  function usualRange(expression) {
+    // -10 to 10 fits most functions. sin, cos and tan in degrees need whole turns.
+    const inDegrees = unit === "deg" && /(^|[^a])(sin|cos|tan)(?!h)/i.test(expression);
+    return inDegrees ? [-360, 360] : [-10, 10];
+  }
+
   const tidy = (number) => String(Number(number.toPrecision(6)));
 
   function showMessage(text, isError = false) {
@@ -111,8 +116,10 @@
   async function plot() {
     const request = ++latestRequest;
     const expression = form.elements.expression.value.trim();
+    if (!ownRange) setRange(...usualRange(expression));
     const start = Number(form.elements.start.value);
     const end = Number(form.elements.end.value);
+    remember("graph", { expression, start, end, ownRange });
     try {
       const answer = await callApi("/api/graph", { expression, start, end, angle: unit });
       if (request !== latestRequest) return; // a newer graph was asked for
@@ -137,8 +144,17 @@
     plot();
   });
 
-  for (const button of form.querySelectorAll("[data-zoom]")) {
+  for (const box of [form.elements.start, form.elements.end]) {
+    box.addEventListener("input", () => { ownRange = true; });
+  }
+  section.querySelector(".reset").addEventListener("click", () => {
+    ownRange = false;
+    plot();
+  });
+
+  for (const button of section.querySelectorAll("[data-zoom]")) {
     button.addEventListener("click", () => {
+      ownRange = true;
       const start = Number(form.elements.start.value);
       const end = Number(form.elements.end.value);
       const middle = (start + end) / 2;
@@ -170,12 +186,15 @@
   document.addEventListener("anglechange", (event) => {
     if (event.detail === unit) return;
     unit = event.detail;
-    setRange(...usualRange[unit]);
     plot();
   });
   document.addEventListener("themechange", () => draw());
   new ResizeObserver(() => draw()).observe(canvas.parentElement);
 
-  setRange(...usualRange[unit]);
+  const before = recall("graph");
+  if (before) {
+    form.elements.expression.value = before.expression;
+    setRange(before.start, before.end);
+  }
   plot();
 })();

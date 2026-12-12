@@ -99,7 +99,9 @@ Then open http://127.0.0.1:8000 in a browser.
 | --- | --- |
 | `Enter` or `=` | Calculates the expression |
 | `Esc` | Clears the screen |
+| `Enter` in a matrix or a vector | Runs the operation with the yellow border, which is the last one used |
 | An operator after a result | Continues from that result |
+| **2nd** on the screen | Shows the second function of each key, such as sin<sup>-1</sup> for sin, for one press |
 
 Click a calculation in the history to use it again.
 
