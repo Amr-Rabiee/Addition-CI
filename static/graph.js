@@ -48,7 +48,7 @@
   function drawGrid(colors) {
     const { clientWidth: width, clientHeight: height } = canvas;
     const between = (value, low, high) => Math.min(Math.max(value, low), high);
-    pen.font = "12px Helvetica, Arial, sans-serif";
+    pen.font = `12px ${getComputedStyle(canvas).fontFamily}`;
     pen.lineWidth = 1;
 
     const stepX = gridStep(view.right - view.left, width / 90);

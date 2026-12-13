@@ -49,3 +49,6 @@ The last part of Phase 2 was planned on 12 December. GitHub shows when each pull
 | #38 | Update the UML diagrams for the new features | morabih1 | #52 |
 | #50 | Write the technical documentation and the sprint log | morabih1 | #53 |
 | #54 | Show the steps of a solution | morabih1 | #55 |
+| #57 | Arrange the website in a calmer layout | morabih1 | #60 |
+| #58 | Understand expressions as people write them | morabih1 | #61 |
+| #59 | Give the website a colorful design in light and dark | morabih1 | #62 |
