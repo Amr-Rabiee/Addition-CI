@@ -248,7 +248,7 @@ def application(environ, start_response):
     status = "200 OK"
     content_type = "application/json"
 
-    if method == "GET" and path in FRONT_END:
+    if method in ("GET", "HEAD") and path in FRONT_END:
         content_type = CONTENT_TYPES[FRONT_END[path].suffix]
         content = FRONT_END[path].read_bytes()
     else:
@@ -266,7 +266,8 @@ def application(environ, start_response):
         ("Content-Length", str(len(content))),
         ("Cache-Control", "no-cache"),
     ])
-    return [content]
+    # HEAD asks only for the headers. The website badge uses it to check that we are online.
+    return [] if method == "HEAD" else [content]
 
 
 class ThreadingServer(ThreadingMixIn, WSGIServer):

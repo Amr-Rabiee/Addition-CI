@@ -65,6 +65,10 @@ class TestWebsite(unittest.TestCase):
                 self.assertIn(content_type, sent_type)
                 self.assertIn(text, content)
 
+    def test_head_sends_no_content(self):
+        self.assertEqual(self.send("HEAD", "/"), (200, "text/html; charset=utf-8", ""))
+        self.assertEqual(self.send("HEAD", "/missing")[0], 404)
+
     def test_the_website_can_be_installed(self):
         status, content_type, text = self.send("GET", "/manifest.webmanifest")
         self.assertEqual((status, content_type), (200, "application/manifest+json"))
