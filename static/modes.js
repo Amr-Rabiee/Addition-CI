@@ -30,7 +30,7 @@ async function callApi(path, data) {
   } catch {
     throw new Error("Cannot reach the server. Check your connection and try again.");
   }
-  if (answer.error) throw new Error(`Error: ${answer.error}`);
+  if (answer.error) throw new Error(answer.error);
   return answer;
 }
 
@@ -70,7 +70,7 @@ function readGrid(grid) {
 function bigNumber(name, value) {
   // Show a result such as det A = -2.
   const line = element("p", `${name} = `, "big");
-  line.append(element("strong", value));
+  line.append(element("strong", pretty(value)));
   return line;
 }
 
@@ -79,7 +79,7 @@ function makeMatrix(rows, split = 0) {
   const table = element("table", "", "matrix");
   for (const row of rows) {
     const line = table.insertRow();
-    row.forEach((value, column) => line.append(element("td", value, split && column === split ? "split" : "")));
+    row.forEach((value, column) => line.append(element("td", pretty(value), split && column === split ? "split" : "")));
   }
   return table;
 }
@@ -99,16 +99,70 @@ function makeSteps(steps) {
   return [details];
 }
 
+function showOnScreen(card) {
+  // On a phone the result is below the buttons, so go down to it.
+  if (card.getBoundingClientRect().top < innerHeight * 0.6) return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  card.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+}
+
+// Counts the changes of each result box, so a late answer cannot replace a newer one.
+const changes = new Map();
+const change = (box) => changes.set(box, (changes.get(box) ?? 0) + 1).get(box);
+
 async function showResult(box, task) {
   // Run a task that returns HTML elements, and show them or the error in the box.
+  const mine = change(box);
+  let content;
   box.setAttribute("aria-busy", "true");
   try {
-    box.replaceChildren(...await task());
+    content = await task();
   } catch (error) {
-    box.replaceChildren(element("p", error.message, "error"));
-  } finally {
-    box.removeAttribute("aria-busy");
+    content = [element("p", error.message, "error")];
   }
+  if (mine !== changes.get(box)) return;
+  box.removeAttribute("aria-busy");
+  box.replaceChildren(...content);
+  showOnScreen(box.closest(".answer-card"));
+}
+
+// When a number changes, the old result is no longer true, so remove it.
+for (const work of document.querySelectorAll(".work")) {
+  work.addEventListener("input", () => {
+    const box = work.querySelector(".result");
+    change(box);
+    box.removeAttribute("aria-busy");
+    box.replaceChildren();
+  });
+}
+
+function rememberFields(form, name) {
+  // Keep the text of a form after a refresh.
+  for (const [field, value] of Object.entries(recall(name) ?? {})) {
+    if (form.elements[field]) form.elements[field].value = value;
+  }
+  form.addEventListener("input", () => remember(name, Object.fromEntries(new FormData(form))));
+}
+
+function handleOperations(section, run) {
+  // Run the operation of the button that was pressed. Enter in a box runs the last one again.
+  const buttons = [...section.querySelectorAll("[data-operation]")];
+  let current = buttons[0];
+  const choose = (button) => {
+    current.classList.remove("current");
+    current = button;
+    current.classList.add("current");
+  };
+  choose(current);
+  section.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-operation]");
+    if (!button) return;
+    choose(button);
+    run(button.dataset.operation, button.textContent);
+  });
+  section.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && event.target.matches("input")) run(current.dataset.operation, current.textContent);
+  });
 }
 
 // Make the website installable as an app. See sw.js.

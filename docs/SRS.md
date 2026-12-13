@@ -85,6 +85,9 @@ Out of scope for this version:
 - Issue #49 - Install the website as an app
 - Issue #50 - Write the technical documentation and the sprint log
 - Issue #54 - Show the steps of a solution
+- Issue #57 - Arrange the website in a calmer layout
+- Issue #58 - Understand expressions as people write them
+- Issue #59 - Give the website a colorful design in light and dark
 - Technical documentation: `docs/TECHNICAL.md`. UML diagrams: `docs/uml/`.
 
 ### 1.5 Overview
@@ -157,7 +160,7 @@ A second kind of user is the developer: a team member who runs the tests, review
 - **A1** - The user has Python installed and can open a terminal (Command Prompt on Windows).
 - **A2** - Numbers are typed in plain decimal form; scientific notation such as `1e5` is not accepted.
 - **A3** - The history only has to survive while the program is running, or on the website while the browser tab is open.
-- **A4** - The calculator uses Python's `float`. A result that is not a whole number is displayed with 14 digits. This hides the small errors of computer arithmetic, so `0.1 + 0.2` is shown as `0.3`.
+- **A4** - The calculator uses Python's `float`. A result that is not a whole number is displayed with 14 digits. Very small and very large results use a power of ten, such as `1 * 10 ^ -6`. This hides the small errors of computer arithmetic, so `0.1 + 0.2` is shown as `0.3`.
 - **A5** - GitHub Actions remains available for CI and for the live deployment.
 
 ---
@@ -190,7 +193,7 @@ Notes:
 | --- | --- | --- | --- |
 | FR-10 | The system shall accept an expression with one or more operations, brackets and `sqrt`, following the grammar in section 5.1, with optional spaces, for example `2 + 3`, `10%3`, `2 * 3 / 2 + 5 - 1`, `(2 + 3) * 4`. | M | Issue #2 |
 | FR-11 | The system shall accept a sign on any operand and decimal numbers, for example `-2 + 5` and `0.5 * 4`. | M | Issue #2 |
-| FR-12 | The system shall reject any input that does not match that grammar with `Invalid expression. Example: 2 + 3`, and shall keep running. | M | Issue #2 |
+| FR-12 | The system shall reject any input that does not match that grammar with `Invalid expression. Example: 2 + 3` and a hint that says what to fix, such as `Something is missing after +.`, and shall keep running. The website shows only the hint. | M | Issue #2 |
 | FR-13 | The system shall reject operands that are not numbers, such as `nan` or `inf`, as invalid expressions. | M | Issue #3 |
 | FR-14 | The system shall reject a result that overflows to infinity with `Number is too large`. | M | Issue #3 |
 | FR-26 | The system shall calculate brackets first, then functions such as `sqrt` and `sin`, then `!`, then `^` (from right to left), then `*`, `/` and `%` (from left to right), then `+` and `-` (from left to right): `2 * 3 / 2 + 5 - 1` returns `7`. A sign belongs to the value after it, so `-2 ^ 2` returns `4`. | S | Issue #28 |
@@ -226,6 +229,9 @@ Notes:
 | FR-35 | The user shall be able to install the website as an app. The app shall open without a connection, and shall say that a calculation needs the server. | C | Issue #49 |
 | FR-36 | The website shall have a front end in separate HTML, CSS and JavaScript files, with calculator keys, keyboard input, a light and a dark theme, and a layout for phones. | S | Issue #29 |
 | FR-37 | The website shall show the steps of the solution of an equation, a system, a determinant, an inverse and a rank, when the user asks for them. | C | Issue #54 |
+| FR-38 | The system shall understand expressions as people write them: a multiplication without a sign (`2pi`, `2(3 + 4)`), a function without brackets (`sin30`), a missing last bracket (`sin(30`), and the symbols `×`, `÷`, `√`, `∛`, `π`, `²` and `³`. | S | Issue #58 |
+| FR-39 | The system shall accept `Ans` for the last result, with all its digits: `1 / 3`, then `Ans * 3`, returns `1`. | S | Issue #58 |
+| FR-40 | The website shall show a result as a fraction when it is a simple one, such as `1/3`. | C | Issue #58 |
 
 ---
 
@@ -266,12 +272,12 @@ Input grammar:
 ```
 line       = expression | history | angle | quit ;
 expression = term , { ( "+" | "-" ) , term } ;
-term       = power , { ( "*" | "/" | "%" ) , power } ;
+term       = power , { [ "*" | "/" | "%" ] , power } ;   (* without a sign it is a multiplication *)
 power      = operand , [ "^" , power ] ;
 operand    = [ "+" | "-" ] , value , { "!" } ;
 value      = number | constant | brackets | function , ( brackets | operand ) ;
-brackets   = "(" , expression , ")" ;
-constant   = "pi" | "e" ;
+brackets   = "(" , expression , [ ")" ] ;   (* only the last one can be left out *)
+constant   = "pi" | "e" | "ans" ;
 function   = "sqrt" | "cbrt" | "sin" | "cos" | "tan" | "asin" | "acos" | "atan"
            | "sinh" | "cosh" | "tanh" | "log" | "ln" | "exp" | "abs" ;
 number     = digit , { digit } , [ "." , { digit } ] | "." , digit , { digit } ;
@@ -284,7 +290,7 @@ quit       = "q" | "Q" ;
 
 | Situation | Message | Requirement |
 | --- | --- | --- |
-| Input does not match the grammar | `Invalid expression. Example: 2 + 3` (or `Example: sqrt 9` when it starts with `sqrt`) | FR-12 |
+| Input does not match the grammar | `Invalid expression. Example: 2 + 3` (or `Example: sqrt 9` when it starts with `sqrt`), then the hint | FR-12 |
 | Too many brackets inside each other | `Expression is too long` | FR-12 |
 | Division by zero | `Cannot divide by zero` | FR-05 |
 | Modulo by zero | `Cannot divide by zero` | FR-07 |
@@ -307,7 +313,7 @@ quit       = "q" | "Q" ;
 
 ### 5.3 Web interface
 
-The web page looks like a calculator: a screen with the expression and the result or the error, keys for every digit, operator, bracket and function, memory keys, a switch between degrees and radians, and a list of the latest calculations. A bar at the top changes between the modes of the calculator. In the Graph mode the user can draw a function, zoom, and read the value of any point. In the Table mode the user sees the values of a function in rows. In the Matrix and Vector modes the user fills two matrices or vectors and chooses an operation. In the Equation mode the user chooses a kind of equation and fills its numbers. Every box accepts an expression such as `1/2`. The user can press the keys or type on the keyboard. Pressing an operator after a result continues from that result. The page has a light and a dark theme and fits phone screens. The front end is HTML, CSS and JavaScript (`static/`). It sends each expression to the Python back end (`web.py`) as JSON, and the back end does every calculation. It uses the same messages as section 5.2. The address is in the README, and `docs/TECHNICAL.md` describes the API.
+The web page looks like a calculator: a screen with the expression and the result or the error, keys for every digit, operator, bracket and function, memory keys, a switch between degrees and radians, and a list of the latest calculations. The function keys are in groups, each group has its own color, and **2nd** shows a second function on each key. A list at the side changes between the modes of the calculator. On a phone it is a bar at the bottom. In every other mode, what the user fills is in one place and the result is in another. In the Graph mode the user can draw a function, zoom, and read the value of any point. In the Table mode the user sees the values of a function in rows. In the Matrix and Vector modes the user fills two matrices or vectors and chooses an operation. In the Equation mode the user chooses a kind of equation and fills its numbers. Every box accepts an expression such as `1/2`. The user can press the keys or type on the keyboard. Pressing an operator after a result continues from that result. The page has a light and a dark theme and fits phone screens. The front end is HTML, CSS and JavaScript (`static/`). It sends each expression to the Python back end (`web.py`) as JSON, and the back end does every calculation. It uses the same messages as section 5.2. The address is in the README, and `docs/TECHNICAL.md` describes the API.
 
 ---
 
@@ -408,6 +414,7 @@ The web page looks like a calculator: a screen with the expression and the resul
 | FR-35 | #49 | `tests/test_web.py`, manual test on a phone |
 | FR-36 | #29 | `tests/test_web.py`, manual test on a computer and a phone screen |
 | FR-37 | #54 | `tests/test_steps.py`, `tests/test_web.py` |
+| FR-38, FR-39, FR-40 | Issue #58 | `tests/test_natural_input.py`, `tests/test_web.py` |
 | NFR-02 | #1, #3 | `tests/test_cli.py` (every scenario ends with the calculator still running) |
 | NFR-04 | all | `.github/workflows/ci.yml` (job `test`) |
 | NFR-08 | #36 | `.github/workflows/ci.yml` (job `lint`) |

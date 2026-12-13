@@ -40,11 +40,16 @@ Example: `2 * sin(30) + 5!`
 3. When a method has its two numbers, it calls the method of `Calculator`, such as `add` or `sine`. `apply()` checks the result: it must be a real number that is not too large.
 4. `format_number()` prepares the result for the user.
 
+When a `*` is left out, as in `2pi` or `2(3 + 4)`, `multiply_divide` multiplies. `split_tokens()` also changes symbols such as `×` and `√` to `*` and `sqrt`.
+
+When the expression is wrong, the parser raises `InvalidExpression` with a hint, such as `Something is missing after +.`
+
 This way of reading is called a *recursive descent parser*. It is used instead of Python's `eval()`, because `eval()` would run any code that a visitor types.
 
 Two choices to know:
 
 - A sign belongs to the value after it, so `-2 ^ 2` is `4`. `0 - 2 ^ 2` is `-4`.
+- A multiplication without a sign has the same priority as `*`, so `1 / 2pi` is `(1 / 2) * pi`.
 - `^` goes from right to left, so `2 ^ 3 ^ 2` is `2 ^ 9`.
 
 ## Algorithms
@@ -69,7 +74,7 @@ The front end sends a `POST` request with JSON. The answer is JSON with status 2
 
 | Address | Request | Answer |
 | --- | --- | --- |
-| `/api/calculate` | `{"expression": "sin 30", "angle": "deg"}` | `{"result": "0.5"}` |
+| `/api/calculate` | `{"expression": "sin 30", "angle": "deg", "answer": 0}` | `{"result": "0.5", "value": 0.5, "fraction": "1/2"}`. `answer` and `value` are the last result with all its digits, for `Ans`. |
 | `/api/graph` | `{"expression": "x ^ 2", "start": -10, "end": 10, "angle": "deg"}` | `{"points": [[-10, 100], ...]}`, with `null` where there is no value |
 | `/api/table` | `{"f": "x ^ 2", "g": "", "start": 0, "end": 2, "step": 1, "angle": "deg"}` | `{"rows": [["0", "0"], ["1", "1"], ["2", "4"]]}` |
 | `/api/matrix` | `{"operation": "inverse", "a": [["1", "2"], ["3", "4"]]}` | `{"matrix": [["-2", "1"], ["1.5", "-0.5"]], "steps": [...]}` or `{"number": "-2", "steps": [...]}` |

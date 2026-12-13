@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An online engineering calculator with scientific functions, graphs, tables, matrices, vectors and equations.">
   <title>Scientific Calculator</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317191c'/%3E%3Crect x='8' y='10' width='16' height='4' rx='2' fill='%23f5b90a'/%3E%3Crect x='8' y='18' width='16' height='4' rx='2' fill='%23f5b90a'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a1d66'/%3E%3Crect x='8' y='10' width='16' height='4' rx='2' fill='%23ffcf5c'/%3E%3Crect x='8' y='18' width='16' height='4' rx='2' fill='%23ffcf5c'/%3E%3C/svg%3E">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icon-192.png">
-  <meta name="theme-color" content="#0e0f11">
+  <meta name="theme-color" content="#3a1d66">
   <link rel="stylesheet" href="/style.css">
   <script>
     // Use the saved theme, or the one the computer uses. Runs first so the page does not flash.
@@ -25,232 +25,296 @@
   <script src="/table.js" defer></script>
   <script src="/matrix.js" defer></script>
   <script src="/vector.js" defer></script>
-  <script src="/base-n.js" defer></script>
   <script src="/equation.js" defer></script>
+  <script src="/base-n.js" defer></script>
 </head>
 <body>
   <header>
     <h1>Scientific Calculator</h1>
-    <div class="settings">
-      <button type="button" class="angle" data-unit="deg" aria-pressed="true" aria-label="Angles in degrees">DEG</button>
-      <button type="button" class="angle" data-unit="rad" aria-pressed="false" aria-label="Angles in radians">RAD</button>
-      <button class="theme" type="button" hidden>Dark mode</button>
-    </div>
+    <button class="theme" type="button" hidden>Dark mode</button>
   </header>
 
   <nav aria-label="Modes">
-    <a href="#calculate">Calculate</a>
-    <a href="#graph">Graph</a>
-    <a href="#table">Table</a>
-    <a href="#matrix">Matrix</a>
-    <a href="#vector">Vector</a>
-    <a href="#equation">Equation</a>
-    <a href="#base-n">Base-N</a>
+    <a href="#calculate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span>Calculate</span></a>
+    <a href="#graph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 15c3-12 6 4 12-9"/></svg><span>Graph</span></a>
+    <a href="#table"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 5v14"/></svg><span>Table</span></a>
+    <a href="#matrix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3M10 9h.01M14 9h.01M10 15h.01M14 15h.01"/></svg><span>Matrix</span></a>
+    <a href="#vector"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M11 5h8v8"/></svg><span>Vector</span></a>
+    <a href="#equation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h7M4 16h7M14 6l6 6M20 6l-6 6M15 17h5M15 20h5"/></svg><span>Equation</span></a>
+    <a href="#base-n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l3-2v16M3 20h6M14 4h6v16h-6z"/></svg><span>Base-N</span></a>
   </nav>
 
-  <main id="calculate" class="mode">
-    <form class="calculator" data-pad="numbers" aria-label="Calculator">
-      <div class="screen">
-        <div class="status">
-          <span class="memory" hidden></span>
-        </div>
-        <input name="expression" placeholder="2 * sin(30) + 5!" maxlength="100"
-               aria-label="Expression" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
-        <div class="answer" role="status"></div>
-      </div>
-
-      <div class="tabs">
-        <button type="button" data-pad="numbers" aria-pressed="true">Numbers</button>
-        <button type="button" data-pad="functions" aria-pressed="false">Functions</button>
-      </div>
-
-      <div class="pads">
-        <div class="keys functions" role="group" aria-label="Functions">
-          <button type="button" class="tool" data-action="memory-clear" aria-label="Memory clear">MC</button>
-          <button type="button" class="tool" data-action="memory-recall" aria-label="Memory recall">MR</button>
-          <button type="button" class="tool" data-action="memory-add" aria-label="Memory add">M+</button>
-          <button type="button" class="tool" data-action="memory-subtract" aria-label="Memory subtract">M&minus;</button>
-
-          <button type="button" class="tool" data-insert="sin(" aria-label="Sine">sin</button>
-          <button type="button" class="tool" data-insert="cos(" aria-label="Cosine">cos</button>
-          <button type="button" class="tool" data-insert="tan(" aria-label="Tangent">tan</button>
-          <button type="button" class="tool" data-insert="pi" aria-label="Pi">&pi;</button>
-
-          <button type="button" class="tool" data-insert="asin(" aria-label="Inverse sine">sin<sup>-1</sup></button>
-          <button type="button" class="tool" data-insert="acos(" aria-label="Inverse cosine">cos<sup>-1</sup></button>
-          <button type="button" class="tool" data-insert="atan(" aria-label="Inverse tangent">tan<sup>-1</sup></button>
-          <button type="button" class="tool" data-insert="e" aria-label="Euler number">e</button>
-
-          <button type="button" class="tool" data-insert="sinh(" aria-label="Hyperbolic sine">sinh</button>
-          <button type="button" class="tool" data-insert="cosh(" aria-label="Hyperbolic cosine">cosh</button>
-          <button type="button" class="tool" data-insert="tanh(" aria-label="Hyperbolic tangent">tanh</button>
-          <button type="button" class="tool" data-insert="abs(" aria-label="Absolute value">|x|</button>
-
-          <button type="button" class="tool" data-insert="ln(" aria-label="Natural logarithm">ln</button>
-          <button type="button" class="tool" data-insert="log(" aria-label="Logarithm base 10">log</button>
-          <button type="button" class="tool" data-insert="exp(" aria-label="Exponential">e<sup>x</sup></button>
-          <button type="button" class="tool" data-insert="!" aria-label="Factorial">x!</button>
-
-          <button type="button" class="tool" data-insert=" ^ 2" aria-label="Square">x<sup>2</sup></button>
-          <button type="button" class="tool" data-insert=" ^ 3" aria-label="Cube">x<sup>3</sup></button>
-          <button type="button" class="tool" data-insert="cbrt(" aria-label="Cube root">&#8731;</button>
-          <button type="button" class="tool" data-insert=" ^ -1" aria-label="Reciprocal">1/x</button>
+  <main>
+    <section id="calculate" class="mode" aria-label="Calculate">
+      <form class="calculator" aria-label="Calculator">
+        <div class="screen">
+          <div class="status">
+            <div class="units" role="group" aria-label="Angle unit">
+              <button type="button" class="angle" data-unit="deg" aria-pressed="true" aria-label="Angles in degrees">DEG</button>
+              <button type="button" class="angle" data-unit="rad" aria-pressed="false" aria-label="Angles in radians">RAD</button>
+            </div>
+            <span class="memory" hidden></span>
+          </div>
+          <input name="expression" placeholder="2 * sin(30) + 5!" maxlength="100"
+                 aria-label="Expression" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+          <div class="answer" role="status"></div>
         </div>
 
-        <div class="keys numbers" role="group" aria-label="Numbers and operations">
-          <button type="button" class="tool" data-action="clear" aria-label="Clear">C</button>
-          <button type="button" class="tool" data-insert="(" aria-label="Open bracket">(</button>
-          <button type="button" class="tool" data-insert=")" aria-label="Close bracket">)</button>
-          <button type="button" class="tool" data-action="delete" aria-label="Delete">&#9003;</button>
+        <div class="memory-keys" role="group" aria-label="Memory">
+          <button type="button" data-action="memory-clear" aria-label="Memory clear">MC</button>
+          <button type="button" data-action="memory-recall" aria-label="Memory recall">MR</button>
+          <button type="button" data-action="memory-add" aria-label="Memory add">M+</button>
+          <button type="button" data-action="memory-subtract" aria-label="Memory subtract">M&minus;</button>
+          <button type="button" data-insert="Ans" aria-label="Last answer">Ans</button>
+        </div>
 
-          <button type="button" class="tool" data-insert="sqrt(" aria-label="Square root">&radic;</button>
-          <button type="button" class="tool" data-insert=" ^ " aria-label="Power">x<sup>y</sup></button>
-          <button type="button" class="tool" data-insert=" % " aria-label="Remainder">mod</button>
-          <button type="button" class="operator" data-insert=" / " aria-label="Divide">&divide;</button>
+        <div class="pads">
+          <!-- "2nd" changes the keys with class "one" to the keys with class "two". -->
+          <div class="keys functions" role="group" aria-label="Functions">
+            <button type="button" class="shift" data-action="shift" aria-pressed="false" aria-label="Second functions">2nd</button>
+            <button type="button" data-insert="pi" aria-label="Pi">&pi;</button>
+            <button type="button" data-insert="e" aria-label="Euler number">e</button>
 
-          <button type="button" data-insert="7">7</button>
-          <button type="button" data-insert="8">8</button>
-          <button type="button" data-insert="9">9</button>
-          <button type="button" class="operator" data-insert=" * " aria-label="Multiply">&times;</button>
+            <button type="button" class="one trig" data-insert="sin(" aria-label="Sine">sin</button>
+            <button type="button" class="one trig" data-insert="cos(" aria-label="Cosine">cos</button>
+            <button type="button" class="one trig" data-insert="tan(" aria-label="Tangent">tan</button>
+            <button type="button" class="two trig" data-insert="asin(" aria-label="Inverse sine">sin<sup>-1</sup></button>
+            <button type="button" class="two trig" data-insert="acos(" aria-label="Inverse cosine">cos<sup>-1</sup></button>
+            <button type="button" class="two trig" data-insert="atan(" aria-label="Inverse tangent">tan<sup>-1</sup></button>
 
-          <button type="button" data-insert="4">4</button>
-          <button type="button" data-insert="5">5</button>
-          <button type="button" data-insert="6">6</button>
-          <button type="button" class="operator" data-insert=" - " aria-label="Subtract">&minus;</button>
+            <button type="button" class="one power" data-insert="sqrt(" aria-label="Square root">&radic;</button>
+            <button type="button" class="one power" data-insert=" ^ 2" aria-label="Square">x<sup>2</sup></button>
+            <button type="button" class="one power" data-insert=" ^ " aria-label="Power">x<sup>y</sup></button>
+            <button type="button" class="two power" data-insert="cbrt(" aria-label="Cube root">&#8731;</button>
+            <button type="button" class="two power" data-insert=" ^ 3" aria-label="Cube">x<sup>3</sup></button>
+            <button type="button" class="two power" data-insert=" ^ -1" aria-label="Reciprocal">1/x</button>
 
-          <button type="button" data-insert="1">1</button>
-          <button type="button" data-insert="2">2</button>
-          <button type="button" data-insert="3">3</button>
-          <button type="button" class="operator" data-insert=" + " aria-label="Add">+</button>
+            <button type="button" class="one log" data-insert="ln(" aria-label="Natural logarithm">ln</button>
+            <button type="button" class="one log" data-insert="log(" aria-label="Logarithm base 10">log</button>
+            <button type="button" class="one log" data-insert="!" aria-label="Factorial">x!</button>
+            <button type="button" class="two log" data-insert="exp(" aria-label="Exponential">e<sup>x</sup></button>
+            <button type="button" class="two log" data-insert="10 ^ " aria-label="Power of ten">10<sup>x</sup></button>
+            <button type="button" class="two log" data-insert="abs(" aria-label="Absolute value">|x|</button>
 
-          <button type="button" class="wide" data-insert="0">0</button>
-          <button type="button" data-insert="." aria-label="Decimal point">.</button>
-          <button type="submit" class="equals" aria-label="Equals">=</button>
+            <button type="button" class="one" data-insert="(" aria-label="Open bracket">(</button>
+            <button type="button" class="one" data-insert=")" aria-label="Close bracket">)</button>
+            <button type="button" class="one" data-insert=" % " aria-label="Remainder">mod</button>
+            <button type="button" class="two" data-insert="sinh(" aria-label="Hyperbolic sine">sinh</button>
+            <button type="button" class="two" data-insert="cosh(" aria-label="Hyperbolic cosine">cosh</button>
+            <button type="button" class="two" data-insert="tanh(" aria-label="Hyperbolic tangent">tanh</button>
+          </div>
+
+          <div class="keys numbers" role="group" aria-label="Numbers and operations">
+            <button type="button" class="tool" data-action="clear" aria-label="Clear">C</button>
+            <button type="button" class="tool wide" data-action="delete" aria-label="Delete">&#9003;</button>
+            <button type="button" class="operator" data-insert=" / " aria-label="Divide">&divide;</button>
+
+            <button type="button" data-insert="7">7</button>
+            <button type="button" data-insert="8">8</button>
+            <button type="button" data-insert="9">9</button>
+            <button type="button" class="operator" data-insert=" * " aria-label="Multiply">&times;</button>
+
+            <button type="button" data-insert="4">4</button>
+            <button type="button" data-insert="5">5</button>
+            <button type="button" data-insert="6">6</button>
+            <button type="button" class="operator" data-insert=" - " aria-label="Subtract">&minus;</button>
+
+            <button type="button" data-insert="1">1</button>
+            <button type="button" data-insert="2">2</button>
+            <button type="button" data-insert="3">3</button>
+            <button type="button" class="operator" data-insert=" + " aria-label="Add">+</button>
+
+            <button type="button" class="wide" data-insert="0">0</button>
+            <button type="button" data-insert="." aria-label="Decimal point">.</button>
+            <button type="submit" class="equals" aria-label="Equals">=</button>
+          </div>
+        </div>
+      </form>
+
+      <section class="history" aria-labelledby="history-title">
+        <div class="card-title">
+          <h2 id="history-title">History</h2>
+          <button type="button" class="clear">Clear</button>
+        </div>
+        <ul></ul>
+      </section>
+    </section>
+
+    <section id="graph" class="mode" aria-labelledby="graph-title" hidden>
+      <h2 id="graph-title">Graph</h2>
+      <form class="card fields">
+        <label class="function">y = <input name="expression" value="sin(x)" maxlength="100" aria-label="Function of x"
+               autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+        <label>x from <input name="start" type="number" step="any" required></label>
+        <label>to <input name="end" type="number" step="any" required></label>
+        <div class="units" role="group" aria-label="Angle unit">
+          <button type="button" class="angle" data-unit="deg" aria-pressed="true" aria-label="Angles in degrees">DEG</button>
+          <button type="button" class="angle" data-unit="rad" aria-pressed="false" aria-label="Angles in radians">RAD</button>
+        </div>
+        <button class="go">Draw</button>
+      </form>
+      <div class="plot">
+        <canvas role="img"></canvas>
+        <output></output>
+        <div class="zoom">
+          <button type="button" data-zoom="0.5" aria-label="Zoom in">+</button>
+          <button type="button" data-zoom="2" aria-label="Zoom out">&minus;</button>
+          <button type="button" class="reset" aria-label="Usual view">Reset</button>
         </div>
       </div>
-    </form>
+    </section>
 
-    <section class="history" aria-labelledby="history-title">
-      <div class="history-title">
-        <h2 id="history-title">History</h2>
-        <button type="button" class="clear">Clear history</button>
+    <section id="table" class="mode" aria-labelledby="table-title" hidden>
+      <h2 id="table-title">Table</h2>
+      <div class="work">
+        <form class="card stack">
+          <label>f(x) <input name="f" value="x ^ 2" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+          <label>g(x), optional <input name="g" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <div class="three">
+            <label>Start <input name="start" type="number" step="any" value="-5" required></label>
+            <label>End <input name="end" type="number" step="any" value="5" required></label>
+            <label>Step <input name="step" type="number" step="any" value="1" required></label>
+          </div>
+          <div class="units" role="group" aria-label="Angle unit">
+            <button type="button" class="angle" data-unit="deg" aria-pressed="true" aria-label="Angles in degrees">DEG</button>
+            <button type="button" class="angle" data-unit="rad" aria-pressed="false" aria-label="Angles in radians">RAD</button>
+          </div>
+          <button class="go">Make table</button>
+        </form>
+      <div class="answer-card">
+        <h3>Result</h3>
+        <div class="result" role="status"></div>
       </div>
-      <ul></ul>
+      </div>
+    </section>
+
+    <section id="matrix" class="mode" aria-labelledby="matrix-title" hidden>
+      <h2 id="matrix-title">Matrix</h2>
+      <p class="hint">Each box takes a number or an expression, such as 1/2 or sqrt 2.</p>
+      <div class="work">
+        <div class="stack">
+        <div class="card" data-matrix="A">
+          <div class="card-title">
+            <h3>Matrix A</h3>
+            <div class="size"><select aria-label="Rows of matrix A"><option>1</option><option selected>2</option><option>3</option><option>4</option></select> &times; <select aria-label="Columns of matrix A"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+          </div>
+        </div>
+        <div class="card" data-matrix="B">
+          <div class="card-title">
+            <h3>Matrix B</h3>
+            <div class="size"><select aria-label="Rows of matrix B"><option>1</option><option selected>2</option><option>3</option><option>4</option></select> &times; <select aria-label="Columns of matrix B"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+          </div>
+        </div>
+        <div class="operations">
+          <h3>With A and B</h3>
+          <div>
+            <button type="button" data-operation="add">A + B</button>
+            <button type="button" data-operation="subtract">A &minus; B</button>
+            <button type="button" data-operation="multiply">A &times; B</button>
+          </div>
+        </div>
+        <div class="operations">
+          <h3>With A only</h3>
+          <div>
+            <button type="button" data-operation="determinant">det A</button>
+            <button type="button" data-operation="inverse">A&#8315;&#185;</button>
+            <button type="button" data-operation="transpose">A&#7488;</button>
+            <button type="button" data-operation="rank">rank A</button>
+          </div>
+        </div>
+        </div>
+      <div class="answer-card">
+        <h3>Result</h3>
+        <div class="result" role="status"></div>
+      </div>
+      </div>
+    </section>
+
+    <section id="vector" class="mode" aria-labelledby="vector-title" hidden>
+      <h2 id="vector-title">Vector</h2>
+      <div class="work">
+        <div class="stack">
+          <label class="choice">Components <select><option>2</option><option selected>3</option></select></label>
+          <div class="card" data-vector="A"><h3>Vector A</h3></div>
+          <div class="card" data-vector="B"><h3>Vector B</h3></div>
+        <div class="operations">
+          <h3>With A and B</h3>
+          <div>
+            <button type="button" data-operation="add">A + B</button>
+            <button type="button" data-operation="subtract">A &minus; B</button>
+            <button type="button" data-operation="dot">A &middot; B</button>
+            <button type="button" data-operation="cross">A &times; B</button>
+            <button type="button" data-operation="angle">Angle</button>
+          </div>
+        </div>
+        <div class="operations">
+          <h3>With A only</h3>
+          <div>
+            <button type="button" data-operation="magnitude">|A|</button>
+            <button type="button" data-operation="unit">Unit vector</button>
+          </div>
+        </div>
+        </div>
+      <div class="answer-card">
+        <h3>Result</h3>
+        <div class="result" role="status"></div>
+      </div>
+      </div>
+    </section>
+
+    <section id="equation" class="mode" aria-labelledby="equation-title" hidden>
+      <h2 id="equation-title">Equation</h2>
+      <div class="work">
+        <div class="card stack">
+          <label class="choice">Solve
+            <select>
+              <optgroup label="One equation">
+                <option value="quadratic">Quadratic: ax&sup2; + bx + c = 0</option>
+                <option value="cubic">Cubic: ax&sup3; + bx&sup2; + cx + d = 0</option>
+              </optgroup>
+              <optgroup label="System of equations">
+                <option value="system2">2 equations, 2 unknowns</option>
+                <option value="system3">3 equations, 3 unknowns</option>
+                <option value="system4">4 equations, 4 unknowns</option>
+              </optgroup>
+            </select>
+          </label>
+          <form class="stack">
+            <div class="equations"></div>
+            <button class="go">Solve</button>
+          </form>
+        </div>
+      <div class="answer-card">
+        <h3>Result</h3>
+        <div class="result" role="status"></div>
+      </div>
+      </div>
+    </section>
+
+    <section id="base-n" class="mode" aria-labelledby="base-title" hidden>
+      <h2 id="base-title">Base-N</h2>
+      <div class="work">
+        <form class="card stack">
+          <label>From
+            <select name="base">
+              <option value="10">Decimal (10)</option>
+              <option value="2">Binary (2)</option>
+              <option value="16">Hexadecimal (16)</option>
+            </select>
+          </label>
+          <label>Integer
+            <input name="value" value="255" maxlength="100" aria-describedby="base-help" autocomplete="off" spellcheck="false" required>
+          </label>
+          <small id="base-help">Enter an integer without a prefix. For example, hex FF equals decimal 255.</small>
+          <button class="go">Convert</button>
+        </form>
+        <div class="answer-card">
+          <h3>Result</h3>
+          <div class="result" role="status"></div>
+        </div>
+      </div>
     </section>
   </main>
-
-  <section id="graph" class="mode graph" aria-labelledby="graph-title" hidden>
-    <h2 id="graph-title">Graph of a function</h2>
-    <form>
-      <label class="function">y = <input name="expression" value="sin(x)" maxlength="100" aria-label="Function of x"
-             autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
-      <label>x from <input name="start" type="number" step="any" required></label>
-      <label>to <input name="end" type="number" step="any" required></label>
-      <button class="first">Draw</button>
-      <button type="button" class="second" data-zoom="0.5">Zoom in</button>
-      <button type="button" class="second" data-zoom="2">Zoom out</button>
-    </form>
-    <div class="plot">
-      <canvas role="img"></canvas>
-      <output></output>
-    </div>
-  </section>
-
-  <section id="table" class="mode" aria-labelledby="table-title" hidden>
-    <h2 id="table-title">Table of values</h2>
-    <form>
-      <label class="function">f(x) = <input name="f" value="x ^ 2" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
-      <label class="function">g(x) = <input name="g" placeholder="optional" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-      <label>start <input name="start" type="number" step="any" value="-5" required></label>
-      <label>end <input name="end" type="number" step="any" value="5" required></label>
-      <label>step <input name="step" type="number" step="any" value="1" required></label>
-      <button class="first">Make table</button>
-    </form>
-    <div class="result" role="status"></div>
-  </section>
-
-  <section id="matrix" class="mode" aria-labelledby="matrix-title" hidden>
-    <h2 id="matrix-title">Matrices</h2>
-    <p class="hint">Write a number or an expression such as 1/2 or sqrt 2 in each box.</p>
-    <div class="cards">
-      <div class="card" data-matrix="A">
-        <h3>Matrix A</h3>
-        <label><select aria-label="Rows of matrix A"><option>1</option><option selected>2</option><option>3</option><option>4</option></select> rows</label>
-        <label><select aria-label="Columns of matrix A"><option>1</option><option selected>2</option><option>3</option><option>4</option></select> columns</label>
-      </div>
-      <div class="card" data-matrix="B">
-        <h3>Matrix B</h3>
-        <label><select aria-label="Rows of matrix B"><option>1</option><option selected>2</option><option>3</option><option>4</option></select> rows</label>
-        <label><select aria-label="Columns of matrix B"><option>1</option><option selected>2</option><option>3</option><option>4</option></select> columns</label>
-      </div>
-    </div>
-    <div class="operations">
-      <button type="button" class="second" data-operation="add">A + B</button>
-      <button type="button" class="second" data-operation="subtract">A &minus; B</button>
-      <button type="button" class="second" data-operation="multiply">A &times; B</button>
-      <button type="button" class="second" data-operation="determinant">det A</button>
-      <button type="button" class="second" data-operation="inverse">A&#8315;&#185;</button>
-      <button type="button" class="second" data-operation="transpose">A&#7488;</button>
-      <button type="button" class="second" data-operation="rank">rank A</button>
-    </div>
-    <div class="result" role="status"></div>
-  </section>
-
-  <section id="vector" class="mode" aria-labelledby="vector-title" hidden>
-    <h2 id="vector-title">Vectors</h2>
-    <label class="choice">Components <select><option>2</option><option selected>3</option></select></label>
-    <div class="cards">
-      <div class="card" data-vector="A"><h3>Vector A</h3></div>
-      <div class="card" data-vector="B"><h3>Vector B</h3></div>
-    </div>
-    <div class="operations">
-      <button type="button" class="second" data-operation="add">A + B</button>
-      <button type="button" class="second" data-operation="subtract">A &minus; B</button>
-      <button type="button" class="second" data-operation="dot">A &middot; B</button>
-      <button type="button" class="second" data-operation="cross">A &times; B</button>
-      <button type="button" class="second" data-operation="magnitude">|A|</button>
-      <button type="button" class="second" data-operation="unit">Unit vector of A</button>
-      <button type="button" class="second" data-operation="angle">Angle between A and B</button>
-    </div>
-    <div class="result" role="status"></div>
-  </section>
-
-  <section id="equation" class="mode" aria-labelledby="equation-title" hidden>
-    <h2 id="equation-title">Equations</h2>
-    <label class="choice">Solve
-      <select>
-        <option value="quadratic">a quadratic equation</option>
-        <option value="cubic">a cubic equation</option>
-        <option value="system2">2 equations, 2 unknowns</option>
-        <option value="system3">3 equations, 3 unknowns</option>
-        <option value="system4">4 equations, 4 unknowns</option>
-      </select>
-    </label>
-    <form>
-      <div class="equations"></div>
-      <button class="first">Solve</button>
-    </form>
-    <div class="result" role="status"></div>
-  </section>
-
-  <section id="base-n" class="mode" aria-labelledby="base-title" hidden>
-    <h2 id="base-title">Base-N conversion</h2>
-    <p id="base-help">Enter a signed or unsigned integer without a prefix. For example, FF in hex is 255 in decimal.</p>
-    <form>
-      <label>From
-        <select name="base">
-          <option value="10">Decimal (10)</option>
-          <option value="2">Binary (2)</option>
-          <option value="16">Hexadecimal (16)</option>
-        </select>
-      </label>
-      <label class="function">Integer
-        <input name="value" value="255" aria-describedby="base-help" autocomplete="off" spellcheck="false" required>
-      </label>
-      <button class="first">Convert</button>
-    </form>
-    <div class="result" role="status"></div>
-  </section>
 
   <footer>CSCI313 Software Engineering project. <a href="https://github.com/morabih1/Addition-CI">Source code on GitHub</a></footer>
 

@@ -141,6 +141,8 @@ def format_solution(number):
     if not isinstance(number, complex):
         return format_number(number)
     real, imaginary = format_number(number.real), format_number(abs(number.imag))
+    if "*" in imaginary:
+        imaginary = f"({imaginary})"
     imaginary = "i" if imaginary == "1" else f"{imaginary}i"
     if real == "0":
         return imaginary if number.imag > 0 else f"-{imaginary}"

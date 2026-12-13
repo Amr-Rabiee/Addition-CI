@@ -38,7 +38,7 @@ class TestMultiOperations(unittest.TestCase):
 
     def test_invalid_expressions(self):
         for expression in (
-            "", "2 + 3 *", "* 2 + 3", "(2 + 3", "2 + 3)", "()", "2 3", "2 (3)", "2 + * 3", "1.2.3", "2 + x",
+            "", "2 + 3 *", "* 2 + 3", "(2 + ", "2 + 3)", "()", "2 3", "2 + * 3", "1.2.3", "2 + x",
         ):
             with self.subTest(expression=expression):
                 with self.assertRaisesRegex(ValueError, "Invalid expression. Example: 2 \\+ 3"):

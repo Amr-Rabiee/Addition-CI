@@ -5,7 +5,7 @@ calculator API. The front end sends JSON to one address for each mode, such as
 
     POST /api/calculate with {"expression": "sin 30", "angle": "deg"}
 
-and receives JSON, such as {"result": "0.5"}, or {"error": "..."} with status 400.
+and receives JSON, such as {"result": "0.5", "value": 0.5, "fraction": "1/2"}, or {"error": "..."} with status 400.
 
 Run this file, then open http://127.0.0.1:8000 in a browser:
 
@@ -23,12 +23,14 @@ import matrix
 import vector
 from calculator import (
     Calculator,
+    InvalidExpression,
     evaluate_expression,
     format_exact,
     format_number,
     function_table,
     graph_points,
     read_number,
+    simple_fraction,
 )
 
 MAX_EXPRESSION_LENGTH = 100
@@ -65,6 +67,11 @@ def read_json(environ):
     return data
 
 
+def explain(error):
+    """Return the most useful text of an error: what to fix, if it is known."""
+    return error.hint if isinstance(error, InvalidExpression) else str(error)
+
+
 def read_expression(data, name="expression"):
     """Return an expression the user typed."""
     expression = data.get(name)
@@ -76,11 +83,13 @@ def read_expression(data, name="expression"):
 
 
 def read_calculator(data):
-    """Return a calculator that uses the angle unit of the request."""
-    angle = data.get("angle", "deg")
-    if angle not in ("deg", "rad"):
+    """Return a calculator that uses the angle unit and the last answer of the request."""
+    angle, answer = data.get("angle", "deg"), data.get("answer", 0)
+    if angle not in ("deg", "rad") or type(answer) not in (int, float) or not math.isfinite(answer):
         raise ValueError("Invalid request")
-    return Calculator(angle)
+    calc = Calculator(angle)
+    calc.answer = float(answer)
+    return calc
 
 
 def read_x(data, name):
@@ -110,7 +119,7 @@ def read_matrix(data, name):
             try:
                 result[-1].append(read_number(text))
             except ValueError as error:
-                raise ValueError(f"{name.upper()}, row {r}, column {c}: {error}") from None
+                raise ValueError(f"{name.upper()}, row {r}, column {c}: {explain(error)}") from None
     return result
 
 
@@ -125,9 +134,9 @@ def read_vector(data, name):
 # The API: one function for each mode of the calculator.
 
 def api_calculate(data):
-    """Calculate one expression."""
+    """Calculate one expression. "value" is the result with all its digits, for Ans."""
     result = evaluate_expression(read_expression(data), read_calculator(data))
-    return {"result": format_number(result)}
+    return {"result": format_number(result), "value": result, "fraction": simple_fraction(result)}
 
 
 def api_base_n(data):
@@ -254,7 +263,7 @@ def application(environ, start_response):
     status = "200 OK"
     content_type = "application/json"
 
-    if method == "GET" and path in FRONT_END:
+    if method in ("GET", "HEAD") and path in FRONT_END:
         content_type = CONTENT_TYPES[FRONT_END[path].suffix]
         content = FRONT_END[path].read_bytes()
     else:
@@ -262,7 +271,7 @@ def application(environ, start_response):
             try:
                 answer = API[path](read_json(environ))
             except ValueError as error:
-                status, answer = "400 Bad Request", {"error": str(error)}
+                status, answer = "400 Bad Request", {"error": explain(error)}
         else:
             status, answer = "404 Not Found", {"error": "Page not found"}
         content = json.dumps(answer).encode("utf-8")
@@ -272,7 +281,8 @@ def application(environ, start_response):
         ("Content-Length", str(len(content))),
         ("Cache-Control", "no-cache"),
     ])
-    return [content]
+    # HEAD asks only for the headers. The website badge uses it to check that we are online.
+    return [] if method == "HEAD" else [content]
 
 
 class ThreadingServer(ThreadingMixIn, WSGIServer):

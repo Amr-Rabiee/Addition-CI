@@ -66,6 +66,10 @@ class TestWebsite(unittest.TestCase):
                 self.assertIn(content_type, sent_type)
                 self.assertIn(text, content)
 
+    def test_head_sends_no_content(self):
+        self.assertEqual(self.send("HEAD", "/"), (200, "text/html; charset=utf-8", ""))
+        self.assertEqual(self.send("HEAD", "/missing")[0], 404)
+
     def test_the_website_can_be_installed(self):
         status, content_type, text = self.send("GET", "/manifest.webmanifest")
         self.assertEqual((status, content_type), (200, "application/manifest+json"))
@@ -97,21 +101,28 @@ class TestWebsite(unittest.TestCase):
         for expression, result in cases.items():
             with self.subTest(expression=expression):
                 status, answer = self.calculate(expression)
-                self.assertEqual((status, answer), (200, {"result": result}))
+                self.assertEqual((status, answer["result"]), (200, result))
+                self.assertEqual(answer["value"], float(result))
+
+    def test_fraction_and_last_answer(self):
+        _, answer = self.ask("calculate", expression="1 / 3")
+        self.assertEqual((answer["result"], answer["fraction"]), ("0.33333333333333", "1/3"))
+        _, answer = self.ask("calculate", expression="Ans * 3", answer=answer["value"])
+        self.assertEqual((answer["result"], answer["fraction"]), ("1", None))
 
     def test_angle_unit(self):
         for angle, result in (("deg", "1"), ("rad", "0.89399666360056")):
             with self.subTest(angle=angle):
                 body = json.dumps({"expression": "sin 90", "angle": angle}).encode("utf-8")
                 _, _, text = self.send("POST", "/api/calculate", body)
-                self.assertEqual(json.loads(text), {"result": result})
+                self.assertEqual(json.loads(text)["result"], result)
 
     def test_errors(self):
         cases = {
             "4 / 0": "Cannot divide by zero",
             "sqrt -1": "Cannot calculate square root of a negative number",
-            "hello": "Invalid expression. Example: 2 + 3",
-            "": "Invalid expression. Example: 2 + 3",
+            "hello": 'The calculator does not know "hello".',
+            "": "Write an expression first.",
             "1" * 120 + " + 1": "Expression is too long",
             "1" * 5000: "Expression is too long",
         }
@@ -152,7 +163,7 @@ class TestWebsite(unittest.TestCase):
     def test_graph_errors(self):
         wrong_range = "The range of x must start before it ends"
         cases = [
-            ("x +", -1, 1, "Invalid expression. Example: sin(x)"),
+            ("x +", -1, 1, "Something is missing after +."),
             ("x", 5, 5, wrong_range),
             ("x", 5, 1, wrong_range),
             ("x", 0, 10 ** 9, "The range of x is too large"),
@@ -192,7 +203,8 @@ class TestWebsite(unittest.TestCase):
 
     def test_matrix_errors(self):
         cases = [
-            ("determinant", [["1", "x"], ["3", "4"]], "A, row 1, column 2: Invalid expression. Example: 2 + 3"),
+            ("determinant", [["1", "x"], ["3", "4"]],
+             "A, row 1, column 2: x is only for graphs and tables. To multiply, use *."),
             ("determinant", [["1", "2"]], "The matrix must be square"),
             ("determinant", [["10 ^ 300", "0"], ["0", "10 ^ 300"]], "Number is too large"),
             ("determinant", [["1", "2"], ["3"]], "Invalid request"),
@@ -258,7 +270,8 @@ class TestWebsite(unittest.TestCase):
 
     def test_wrong_requests_are_refused(self):
         for body in (b"not json", b"[]", b"{}", b'{"expression": 5}', b"\xff",
-                     b'{"expression": "1", "angle": "x"}', b'{"expression": "1", "angle": []}'):
+                     b'{"expression": "1", "angle": "x"}', b'{"expression": "1", "answer": "x"}',
+                     b'{"expression": "1", "answer": NaN}', b'{"expression": "1", "angle": []}'):
             with self.subTest(body=body):
                 status, _, text = self.send("POST", "/api/calculate", body)
                 self.assertEqual((status, json.loads(text)), (400, {"error": "Invalid request"}))

@@ -1,22 +1,28 @@
 // Draws the graph of a function, such as y = sin(x), on a canvas.
 // The Python API in web.py calculates the points. This file only draws them.
 (() => {
-  const section = document.querySelector(".graph");
+  const section = document.querySelector("#graph");
   const form = section.querySelector("form");
   const canvas = section.querySelector("canvas");
   const output = section.querySelector("output");
   const pen = canvas.getContext("2d");
 
-  // A range that shows a few waves of sin(x) in each angle unit.
-  const usualRange = { deg: [-360, 360], rad: [-10, 10] };
-  let unit = "deg";
+  let unit = angle;
+  let ownRange = recall("graph")?.ownRange ?? false; // true after the user writes a range or zooms
   let points = [];
   let view = null; // the part of the plane on the screen: { left, right, bottom, top }
   let latestRequest = 0;
 
   const toScreenX = (x) => ((x - view.left) / (view.right - view.left)) * canvas.clientWidth;
   const toScreenY = (y) => ((view.top - y) / (view.top - view.bottom)) * canvas.clientHeight;
+  function usualRange(expression) {
+    // -10 to 10 fits most functions. sin, cos and tan in degrees need whole turns.
+    const inDegrees = unit === "deg" && /(^|[^a])(sin|cos|tan)(?!h)/i.test(expression);
+    return inDegrees ? [-360, 360] : [-10, 10];
+  }
+
   const tidy = (number) => String(Number(number.toPrecision(6)));
+  const label = (number) => pretty(numberText(Number(number.toPrecision(6))));
 
   function showMessage(text, isError = false) {
     output.textContent = text;
@@ -42,7 +48,7 @@
   function drawGrid(colors) {
     const { clientWidth: width, clientHeight: height } = canvas;
     const between = (value, low, high) => Math.min(Math.max(value, low), high);
-    pen.font = "12px Helvetica, Arial, sans-serif";
+    pen.font = `12px ${getComputedStyle(canvas).fontFamily}`;
     pen.lineWidth = 1;
 
     const stepX = gridStep(view.right - view.left, width / 90);
@@ -53,7 +59,7 @@
       pen.strokeStyle = n === 0 ? colors.axis : colors.grid;
       pen.beginPath(); pen.moveTo(x, 0); pen.lineTo(x, height); pen.stroke();
       pen.fillStyle = colors.text;
-      if (n !== 0 && x > 20 && x < width - 20) pen.fillText(tidy(n * stepX), x, between(toScreenY(0) + 6, 6, height - 18));
+      if (n !== 0 && x > 20 && x < width - 20) pen.fillText(label(n * stepX), x, between(toScreenY(0) + 6, 6, height - 18));
     }
 
     const stepY = gridStep(view.top - view.bottom, height / 55);
@@ -64,7 +70,7 @@
       pen.strokeStyle = n === 0 ? colors.axis : colors.grid;
       pen.beginPath(); pen.moveTo(0, y); pen.lineTo(width, y); pen.stroke();
       pen.fillStyle = colors.text;
-      if (n !== 0 && y > 12 && y < height - 12) pen.fillText(tidy(n * stepY), between(toScreenX(0) + 7, 7, width - 60), y - 8);
+      if (n !== 0 && y > 12 && y < height - 12) pen.fillText(label(n * stepY), between(toScreenX(0) + 7, 7, width - 60), y - 8);
     }
   }
 
@@ -111,12 +117,14 @@
   async function plot() {
     const request = ++latestRequest;
     const expression = form.elements.expression.value.trim();
+    if (!ownRange) setRange(...usualRange(expression));
     const start = Number(form.elements.start.value);
     const end = Number(form.elements.end.value);
+    remember("graph", { expression, start, end, ownRange });
     try {
       const answer = await callApi("/api/graph", { expression, start, end, angle: unit });
       if (request !== latestRequest) return; // a newer graph was asked for
-      if (answer.points.every(([, y]) => y === null)) return showMessage("Error: This function has no values in this range", true);
+      if (answer.points.every(([, y]) => y === null)) return showMessage("This function has no values in this range.", true);
       points = answer.points;
       view = { left: start, right: end, ...heightOfView() };
       canvas.setAttribute("aria-label", `Graph of y = ${expression} for x from ${start} to ${end}`);
@@ -137,8 +145,17 @@
     plot();
   });
 
-  for (const button of form.querySelectorAll("[data-zoom]")) {
+  for (const box of [form.elements.start, form.elements.end]) {
+    box.addEventListener("input", () => { ownRange = true; });
+  }
+  section.querySelector(".reset").addEventListener("click", () => {
+    ownRange = false;
+    plot();
+  });
+
+  for (const button of section.querySelectorAll("[data-zoom]")) {
     button.addEventListener("click", () => {
+      ownRange = true;
       const start = Number(form.elements.start.value);
       const end = Number(form.elements.end.value);
       const middle = (start + end) / 2;
@@ -154,10 +171,10 @@
     const part = event.offsetX / canvas.clientWidth;
     const point = points[Math.min(Math.max(Math.round(part * (points.length - 1)), 0), points.length - 1)];
     if (point[1] === null) {
-      showMessage(`x = ${tidy(point[0])}, no value`);
+      showMessage(`x = ${label(point[0])}, no value`);
       draw();
     } else {
-      showMessage(`x = ${tidy(point[0])}, y = ${tidy(point[1])}`);
+      showMessage(`x = ${label(point[0])}, y = ${label(point[1])}`);
       draw(point);
     }
   });
@@ -170,12 +187,15 @@
   document.addEventListener("anglechange", (event) => {
     if (event.detail === unit) return;
     unit = event.detail;
-    setRange(...usualRange[unit]);
     plot();
   });
   document.addEventListener("themechange", () => draw());
   new ResizeObserver(() => draw()).observe(canvas.parentElement);
 
-  setRange(...usualRange[unit]);
+  const before = recall("graph");
+  if (before) {
+    form.elements.expression.value = before.expression;
+    setRange(before.start, before.end);
+  }
   plot();
 })();
