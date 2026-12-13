@@ -22,7 +22,7 @@ class TestGraphPoints(unittest.TestCase):
         self.assertEqual(graph_points("sqrt(x)", -4, 4, count=3), [(-4, None), (0, 0), (4, 2)])
 
     def test_invalid_functions(self):
-        for expression in ("", "x +", "2 x", "y", "x x", "hello", "1 / x +"):
+        for expression in ("", "x +", "x 2", "y", "x * * x", "hello", "1 / x +"):
             with self.subTest(expression=expression):
                 with self.assertRaisesRegex(ValueError, r"Invalid expression. Example: sin\(x\)"):
                     graph_points(expression, -1, 1)

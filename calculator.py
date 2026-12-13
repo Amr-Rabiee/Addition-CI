@@ -18,6 +18,7 @@ class Calculator:
         """Start with no past calculations (issue #7) and angles in degrees."""
         self.history = []
         self.angle_unit = angle_unit  # "deg" or "rad"
+        self.answer = 0.0  # the last result, written as Ans in an expression
 
     def _validate(self, a, b):
         """Raise TypeError if a or b is not an int or a float."""
@@ -178,12 +179,18 @@ def format_number(value):
 
     Other numbers are shown with 14 digits, which hides the small errors of
     computer arithmetic: 0.1 + 0.2 is shown as 0.3, not 0.30000000000000004.
+    Very large and very small numbers use a power of ten: 1.5 * 10 ^ -7.
     """
     if isinstance(value, float) and not value.is_integer():
         value = float(f"{value:.14g}")
-    if isinstance(value, float) and value.is_integer():
+    if isinstance(value, float) and value.is_integer() and abs(value) < 1e21:
         return str(int(value))
-    return str(value)
+    text = str(value)
+    if "e" in text:
+        # Python writes 1e-06. Write it as an expression that everyone can read.
+        digits, power = f"{value:.14g}".split("e")
+        text = f"{digits} * 10 ^ {int(power)}"
+    return text
 
 
 def format_history(history):
@@ -219,22 +226,44 @@ CONSTANTS = {"pi": math.pi, "e": math.e}
 
 MAX_TABLE_ROWS = 200
 
+# Other ways to write the same thing, such as symbols copied from a book.
+SYMBOLS = {
+    "×": "*", "·": "*", "÷": "/", "−": "-", "–": "-",
+    "√": "sqrt", "∛": "cbrt", "π": "pi", "²": "^2", "³": "^3",
+}
+
 # One piece of an expression: a number, a name, an operator or a bracket.
-NAMES = "|".join([*FUNCTIONS, *CONSTANTS, "x"])
-TOKEN = re.compile(rf"\s*(\d+(?:\.\d*)?|\.\d+|(?:{NAMES})\b|[-+*/%^!()])", re.IGNORECASE)
+# Long names come first, so sinh is not read as sin and h.
+NAMES = sorted([*FUNCTIONS, *CONSTANTS, "ans", "x"], key=len, reverse=True)
+TOKEN = re.compile(rf"\s*(\d+(?:\.\d*)?|\.\d+|{'|'.join(NAMES)}|[-+*/%^!()])", re.IGNORECASE)
+
+
+class InvalidExpression(ValueError):
+    """An expression that is not written correctly. The hint says what to fix."""
+
+    def __init__(self, hint, example="2 + 3"):
+        super().__init__(f"Invalid expression. Example: {example}")
+        self.hint = hint
 
 
 def split_tokens(expression):
     """Split '2 * (3 + 4)' into ['2', '*', '(', '3', '+', '4', ')']."""
+    for symbol, text in SYMBOLS.items():
+        expression = expression.replace(symbol, text)
     expression = expression.strip()
     tokens = []
     position = 0
     while position < len(expression):
         match = TOKEN.match(expression, position)
         if not match:
-            raise ValueError("Invalid expression")
-        tokens.append(match.group(1).lower())
+            unknown = re.match(r"\s*([^\W\d]+|.)", expression[position:])[1]
+            if unknown == ",":
+                raise InvalidExpression("Write numbers without a comma: 1000, or 1.5 for a decimal.")
+            raise InvalidExpression(f'The calculator does not know "{unknown}".')
+        tokens.append(match[1].lower())
         position = match.end()
+    if not tokens:
+        raise InvalidExpression("Write an expression first.")
     return tokens
 
 
@@ -282,8 +311,11 @@ class ExpressionParser:
     def parse(self):
         """Calculate the whole expression."""
         result = self.add_subtract()
-        if self.peek() is not None:
-            raise ValueError("Invalid expression")
+        token = self.peek()
+        if token == ")":
+            raise InvalidExpression("There is a ) without a ( before it.")
+        if token is not None:
+            raise InvalidExpression(f"Write an operation between {self.tokens[self.position - 1]} and {token}.")
         return result
 
     def add_subtract(self):
@@ -296,13 +328,21 @@ class ExpressionParser:
         return result
 
     def multiply_divide(self):
-        """Handle *, / and %, from left to right."""
+        """Handle *, / and %, from left to right. 2pi and 2(3 + 4) are also products."""
         operations = {"*": self.calc.multiply, "/": self.calc.divide, "%": self.calc.modulo}
         result = self.power()
-        while self.peek() in operations:
-            operation = operations[self.take()]
+        while self.peek() in operations or self.product_without_sign():
+            operation = operations[self.take()] if self.peek() in operations else self.calc.multiply
             result = self.apply(operation, result, self.power())
         return result
+
+    def product_without_sign(self):
+        """Return True if the next token starts a value, so a * was left out: 2pi, 2(3), (2)3."""
+        token = self.peek()
+        if token is None:
+            return False
+        after_bracket = self.tokens[self.position - 1] == ")"
+        return token == "(" or token[0].isalpha() or (after_bracket and token not in "+-*/%^!)")
 
     def power(self):
         """Handle ^, from right to left: 2 ^ 3 ^ 2 is 2 ^ (3 ^ 2)."""
@@ -333,42 +373,77 @@ class ExpressionParser:
         token = self.peek()
         if token == "(":
             return self.brackets()
+        if token is None or token in "*/%^!)":
+            raise InvalidExpression(self.what_is_missing(token))
         self.take()
         if token in FUNCTIONS:
-            # With brackets, only the brackets belong to the function: sqrt(9)! is 6.
-            argument = self.brackets() if self.peek() == "(" else self.operand()
-            return self.apply(FUNCTIONS[token], self.calc, argument)
+            return self.apply(FUNCTIONS[token], self.calc, self.argument(token))
         if token in CONSTANTS:
             return CONSTANTS[token]
-        if token == "x" and self.x is not None:
+        if token == "ans":
+            return self.calc.answer
+        if token == "x":
+            if self.x is None:
+                raise InvalidExpression("x is only for graphs and tables. To multiply, use *.")
             return self.x
-        if token is None or token == "x" or token in "+-*/%^!)":
-            raise ValueError("Invalid expression")
+        if token in "+-":
+            raise InvalidExpression(f"There are too many signs before {self.peek() or 'the end'}.")
         return self.apply(float, token)
 
-    def brackets(self):
-        """Calculate an expression in brackets."""
-        self.take()
-        result = self.add_subtract()
-        if self.take() != ")":
-            raise ValueError("Invalid expression")
+    def argument(self, name):
+        """Read what a function works on.
+
+        With brackets it is only the brackets: sqrt(9)! is 6. Without them it is
+        one value and the constants multiplied by it: sin 2pi is sin(2pi).
+        """
+        if self.peek() == "(":
+            return self.brackets()
+        result = self.operand()
+        while self.peek() in (*CONSTANTS, "ans", "x"):
+            result = self.apply(self.calc.multiply, result, self.factorials())
+        if self.peek() == "(":
+            raise InvalidExpression(f"Put everything after {name} in brackets, such as {name}(2 * 3).")
         return result
+
+    def brackets(self):
+        """Calculate an expression in brackets. The last ) can be left out: sin(30 is sin(30)."""
+        self.take()
+        if self.peek() == ")":
+            raise InvalidExpression("The brackets are empty.")
+        result = self.add_subtract()
+        if self.peek() is None:
+            return result
+        if self.peek() != ")":
+            raise InvalidExpression(f"Write an operation between {self.tokens[self.position - 1]} and {self.peek()}.")
+        self.take()
+        return result
+
+    def what_is_missing(self, token):
+        """Explain why no value was found before this token."""
+        before = self.tokens[self.position - 1] if self.position else None
+        if before == "%":
+            return "Write a number after %. It finds the remainder: 10 % 3 is 1."
+        if token is None:
+            return f"Something is missing after {before}."
+        if before is None:
+            return f"Something is missing before {token}."
+        return f"Something is missing between {before} and {token}."
 
 
 def evaluate_expression(expression, calc=None):
-    """Evaluate an expression such as '2 + 3' or '2 * sin(30) + 5!'."""
+    """Evaluate an expression such as '2 + 3' or '2sin(30) + 5!'."""
     calc = calc or Calculator()
     try:
         result = ExpressionParser(split_tokens(expression), calc).parse()
     except RecursionError:
         raise ValueError("Expression is too long") from None
-    except ValueError as error:
-        if str(error) != "Invalid expression":
-            raise
-        example = "sqrt 9" if re.match(r"\s*sqrt\b", expression) else "2 + 3"
-        raise ValueError(f"Invalid expression. Example: {example}") from None
+    except InvalidExpression as error:
+        if re.match(r"\s*sqrt\b", expression):
+            raise InvalidExpression(error.hint, "sqrt 9") from None
+        raise
 
     calc.history.append((expression.strip(), result))
+    calc.answer = result
     return result
 
 
@@ -384,15 +459,15 @@ def function_values(expression, xs, calc=None):
         for x in xs:
             try:
                 value = ExpressionParser(tokens, calc, x).parse()
-            except ValueError as error:
-                if str(error) == "Invalid expression":
-                    raise
+            except InvalidExpression:
+                raise
+            except ValueError:
                 value = None
             values.append(value)
     except RecursionError:
         raise ValueError("Expression is too long") from None
-    except ValueError:
-        raise ValueError("Invalid expression. Example: sin(x)") from None
+    except InvalidExpression as error:
+        raise InvalidExpression(error.hint, "sin(x)") from None
     return values
 
 
@@ -409,6 +484,14 @@ def exact(number):
     """
     simple = Fraction(number).limit_denominator(10000)
     return simple if float(simple) == number else Fraction(str(number))
+
+
+def simple_fraction(number):
+    """Return a result as a fraction, such as 1/3, or None if it is not a simple one."""
+    if abs(number) > 1e6 or float(number).is_integer():
+        return None
+    fraction = Fraction(number).limit_denominator(1000)
+    return str(fraction) if math.isclose(fraction, number, rel_tol=1e-13) else None
 
 
 def read_number(text):
@@ -476,6 +559,8 @@ def main(input_func=input, output=print):
             result = evaluate_expression(expression, calc)
         except ValueError as error:
             output(f"Error: {error}")
+            if isinstance(error, InvalidExpression):
+                output(error.hint)
             continue
 
         output(f"Result: {expression} = {format_number(result)}")
