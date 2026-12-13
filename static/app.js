@@ -9,16 +9,22 @@ const historyList = document.querySelector(".history ul");
 const themeButton = document.querySelector(".theme");
 const clearHistoryButton = document.querySelector(".clear");
 const angleButtons = document.querySelectorAll(".angle");
-const padButtons = calculator.querySelectorAll(".tabs button");
 const memoryLabel = calculator.querySelector(".memory");
 
 // True just after a result: the next number starts again, the next operator continues.
 let finished = false;
 
-// The latest calculations, newest first. They stay until this browser tab is closed.
+// What the user wrote stays after a refresh, until this browser tab is closed.
+function remember(name, value) {
+  try { sessionStorage.setItem(name, JSON.stringify(value)); } catch { /* storage is blocked */ }
+}
+function recall(name) {
+  try { return JSON.parse(sessionStorage.getItem(name)); } catch { return null; }
+}
+
+// The latest calculations, newest first.
 const MAX_HISTORY = 20;
-let history = [];
-try { history = JSON.parse(sessionStorage.getItem("history")) || []; } catch { /* storage is blocked */ }
+let history = recall("history") ?? [];
 
 // On a phone, use our keys instead of the phone's keyboard.
 if (matchMedia("(pointer: coarse)").matches) input.inputMode = "none";
@@ -42,21 +48,24 @@ function pretty(expression) {
 }
 
 // Angles: degrees or radians. Only sin, cos, tan and their inverses use the unit.
-let angle = "deg";
+let angle = recall("angle") ?? "deg";
 
 function setAngle(unit) {
   angle = unit;
+  remember("angle", unit);
   document.dispatchEvent(new CustomEvent("anglechange", { detail: unit }));
   for (const button of angleButtons) button.setAttribute("aria-pressed", String(button.dataset.unit === unit));
 }
 for (const button of angleButtons) button.addEventListener("click", () => setAngle(button.dataset.unit));
+setAngle(angle);
 
-function setPad(pad) {
-  // Phones show one set of keys at a time.
-  calculator.dataset.pad = pad;
-  for (const button of padButtons) button.setAttribute("aria-pressed", String(button.dataset.pad === pad));
+// 2nd: shows the other function of each key, such as the inverse of sin.
+const shiftButton = calculator.querySelector(".shift");
+
+function setShift(on) {
+  calculator.classList.toggle("second", on);
+  shiftButton.setAttribute("aria-pressed", String(on));
 }
-for (const button of padButtons) button.addEventListener("click", () => setPad(button.dataset.pad));
 
 // Memory: MC clears it, MR types it, M+ and M- add or subtract the result.
 let memory = null;
@@ -122,7 +131,7 @@ function showHistory() {
 
 function saveHistory(latest) {
   history = latest.slice(0, MAX_HISTORY);
-  try { sessionStorage.setItem("history", JSON.stringify(history)); } catch { /* storage is blocked */ }
+  remember("history", history);
   showHistory();
 }
 
@@ -206,12 +215,13 @@ calculator.addEventListener("submit", (event) => {
 
 clearHistoryButton.addEventListener("click", () => saveHistory([]));
 
-calculator.querySelector(".pads").addEventListener("click", (event) => {
+calculator.addEventListener("click", (event) => {
   const key = event.target.closest("button");
   if (!key) return;
   const actions = {
     clear: clearScreen,
     delete: deleteLast,
+    shift: () => setShift(!calculator.classList.contains("second")),
     "memory-clear": () => setMemory(null),
     "memory-recall": () => { if (memory !== null) insert(String(memory)); },
     "memory-add": () => changeMemory(1),
@@ -219,8 +229,7 @@ calculator.querySelector(".pads").addEventListener("click", (event) => {
   };
   if (key.dataset.insert) insert(key.dataset.insert);
   else actions[key.dataset.action]?.();
-  // A function needs a number next, so phones go back to the number keys.
-  if (key.dataset.insert?.endsWith("(")) setPad("numbers");
+  if (key.classList.contains("two")) setShift(false); // 2nd works for one key
 });
 
 historyList.addEventListener("click", (event) => {

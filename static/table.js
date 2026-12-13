@@ -19,6 +19,7 @@
     return table;
   }
 
+  rememberFields(form, "table");
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const { f, g, start, end, step } = form.elements;
