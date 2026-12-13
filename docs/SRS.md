@@ -90,6 +90,7 @@ Out of scope for this version:
 - Issue #59 - Give the website a colorful design in light and dark
 - Issue #63 - The README says the website is down
 - Issue #65 - Add Base-N mode
+- Issue #67 - Keep the calculator screen empty until the user types
 - Technical documentation: `docs/TECHNICAL.md`. UML diagrams: `docs/uml/`.
 
 ### 1.5 Overview

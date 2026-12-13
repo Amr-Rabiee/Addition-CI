@@ -30,7 +30,7 @@ Problems found and fixed:
 | 12 December | UML diagrams (#25) | anader2324 | LoaayAhmed |
 | 12 December | Web page (#26) | morabih1 | LoaayAhmed |
 | 12 December | Live deployment with GitHub Actions (#27) | morabih1 | LoaayAhmed |
-| from 12 December | Scientific and engineering features, full front end, code checks and documentation (issues #28 to #38, #49, #50, #54, #57 to #59 and #63) | morabih1 | LoaayAhmed, anader2324 |
+| from 12 December | Scientific and engineering features, full front end, code checks and documentation (issues #28 to #38, #49, #50, #54, #57 to #59, #63 and #67) | morabih1 | LoaayAhmed, anader2324 |
 | 13 December | Base-N mode (#56) | anader2324 | LoaayAhmed |
 
 Problems found and fixed:
