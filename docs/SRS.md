@@ -7,7 +7,7 @@
 | Course | CSCI313 - Software Engineering |
 | Document | Software Requirements Specification (SRS) |
 | Version | 2.0 |
-| Repository | `morabih1/Addition-CI` |
+| Repository | `Amr-Rabiee/Addition-CI` |
 
 ---
 
@@ -57,7 +57,7 @@ Out of scope for this version:
 
 ### 1.4 References
 
-- Repository and project board: `https://github.com/morabih1/Addition-CI`
+- Repository and project board: `https://github.com/Amr-Rabiee/Addition-CI`
 - Issue #1 - Build Calculator class with unit tests and CI
 - Issue #2 - Allow typing expressions like `2 + 3`
 - Issue #3 - Calculator accepts `nan` and `inf` as numbers

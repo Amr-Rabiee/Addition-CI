@@ -6,11 +6,11 @@ What the team finished in each sprint, and the problems it found. Every line com
 
 | Date | Done | By | Reviewed by |
 | --- | --- | --- | --- |
-| 24 November | Calculator class, menu, unit tests and CI (#12) | morabih1 | LoaayAhmed, anader2324 |
-| 26 November | Typing full expressions such as `2 + 3` (#13) | anader2324 | morabih1 |
+| 24 November | Calculator class, menu, unit tests and CI (#12) | Amr-Rabiee | LoaayAhmed, anader2324 |
+| 26 November | Typing full expressions such as `2 + 3` (#13) | anader2324 | Amr-Rabiee |
 | 26 November | Windows instructions in the README (#14) | LoaayAhmed | anader2324 |
 | 27 November | Numbers that overflow are refused (#15) | LoaayAhmed | anader2324 |
-| 27 November | CI demo uses the new input (#16) | morabih1 | anader2324 |
+| 27 November | CI demo uses the new input (#16) | Amr-Rabiee | anader2324 |
 
 Problems found and fixed:
 
@@ -25,12 +25,12 @@ Problems found and fixed:
 | 11 December | Calculation history (#19) | LoaayAhmed | anader2324 |
 | 11 December | Modulo (#18) | LoaayAhmed | anader2324 |
 | 12 December | README for the new features (#22) | LoaayAhmed | anader2324 |
-| 12 December | Power (#23) | anader2324 | morabih1 |
+| 12 December | Power (#23) | anader2324 | Amr-Rabiee |
 | 12 December | Square root (#24) | anader2324 | LoaayAhmed |
 | 12 December | UML diagrams (#25) | anader2324 | LoaayAhmed |
-| 12 December | Web page (#26) | morabih1 | LoaayAhmed |
-| 12 December | Live deployment with GitHub Actions (#27) | morabih1 | LoaayAhmed |
-| from 12 December | Scientific and engineering features, full front end, code checks and documentation (issues #28 to #38, #49, #50, #54, #57 to #59, #63 and #67) | morabih1 | LoaayAhmed, anader2324 |
+| 12 December | Web page (#26) | Amr-Rabiee | LoaayAhmed |
+| 12 December | Live deployment with GitHub Actions (#27) | Amr-Rabiee | LoaayAhmed |
+| from 12 December | Scientific and engineering features, full front end, code checks and documentation (issues #28 to #38, #49, #50, #54, #57 to #59, #63 and #67) | Amr-Rabiee | LoaayAhmed, anader2324 |
 | 13 December | Base-N mode (#56) | anader2324 | LoaayAhmed |
 
 Problems found and fixed:

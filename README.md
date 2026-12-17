@@ -1,7 +1,7 @@
 # Python Calculator
 
-[![Calculator CI](https://github.com/morabih1/Addition-CI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/morabih1/Addition-CI/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/morabih1/Addition-CI/badges/coverage.json)](https://github.com/morabih1/Addition-CI/actions/workflows/ci.yml)
+[![Calculator CI](https://github.com/Amr-Rabiee/Addition-CI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Amr-Rabiee/Addition-CI/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Amr-Rabiee/Addition-CI/badges/coverage.json)](https://github.com/Amr-Rabiee/Addition-CI/actions/workflows/ci.yml)
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Famrrabie.pythonanywhere.com&label=live%20website)](https://amrrabie.pythonanywhere.com)
 
 A scientific and engineering calculator for the command line and the browser, built for the CSCI313 Software Engineering project (Phases 1 and 2).
