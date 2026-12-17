@@ -236,7 +236,7 @@ Because all tests run again on every change, this also acts as regression testin
 ## Team workflow
 
 1. Pick an issue from the project board and move it to **In Progress**.
-2. Create a branch for it: `feature/<short-name>` for new features (e.g. `feature/multiply`), `bugfix/<short-name>` for bugs (e.g. `bugfix/divide-by-zero`).
+2. Create a branch for it: `feature/<short-name>` for new features (e.g. `feature/multiply`), `fix/<short-name>` for bugs (e.g. `fix/divide-by-zero`).
 3. Make small commits with clear messages, then open a pull request with a clear title and `Closes #<issue number>` in the description.
 4. A teammate reviews the PR. Merge after approval and a green CI run, then move the card to **Done**.
 
