@@ -88,6 +88,9 @@ Out of scope for this version:
 - Issue #57 - Arrange the website in a calmer layout
 - Issue #58 - Understand expressions as people write them
 - Issue #59 - Give the website a colorful design in light and dark
+- Issue #63 - The README says the website is down
+- Issue #65 - Add Base-N mode
+- Issue #67 - Keep the calculator screen empty until the user types
 - Technical documentation: `docs/TECHNICAL.md`. UML diagrams: `docs/uml/`.
 
 ### 1.5 Overview
@@ -232,6 +235,7 @@ Notes:
 | FR-38 | The system shall understand expressions as people write them: a multiplication without a sign (`2pi`, `2(3 + 4)`), a function without brackets (`sin30`), a missing last bracket (`sin(30`), and the symbols `×`, `÷`, `√`, `∛`, `π`, `²` and `³`. | S | Issue #58 |
 | FR-39 | The system shall accept `Ans` for the last result, with all its digits: `1 / 3`, then `Ans * 3`, returns `1`. | S | Issue #58 |
 | FR-40 | The website shall show a result as a fraction when it is a simple one, such as `1/3`. | C | Issue #58 |
+| FR-41 | The system shall convert a whole number between binary, decimal and hexadecimal, exactly and without a size limit other than 100 characters. | C | Issue #65 |
 
 ---
 
@@ -313,7 +317,7 @@ quit       = "q" | "Q" ;
 
 ### 5.3 Web interface
 
-The web page looks like a calculator: a screen with the expression and the result or the error, keys for every digit, operator, bracket and function, memory keys, a switch between degrees and radians, and a list of the latest calculations. The function keys are in groups, each group has its own color, and **2nd** shows a second function on each key. A list at the side changes between the modes of the calculator. On a phone it is a bar at the bottom. In every other mode, what the user fills is in one place and the result is in another. In the Graph mode the user can draw a function, zoom, and read the value of any point. In the Table mode the user sees the values of a function in rows. In the Matrix and Vector modes the user fills two matrices or vectors and chooses an operation. In the Equation mode the user chooses a kind of equation and fills its numbers. Every box accepts an expression such as `1/2`. The user can press the keys or type on the keyboard. Pressing an operator after a result continues from that result. The page has a light and a dark theme and fits phone screens. The front end is HTML, CSS and JavaScript (`static/`). It sends each expression to the Python back end (`web.py`) as JSON, and the back end does every calculation. It uses the same messages as section 5.2. The address is in the README, and `docs/TECHNICAL.md` describes the API.
+The web page looks like a calculator: a screen with the expression and the result or the error, keys for every digit, operator, bracket and function, memory keys, a switch between degrees and radians, and a list of the latest calculations. The function keys are in groups, each group has its own color, and **2nd** shows a second function on each key. A list at the side changes between the modes of the calculator. On a phone it is a bar at the bottom. In every other mode, what the user fills is in one place and the result is in another. In the Graph mode the user can draw a function, zoom, and read the value of any point. In the Table mode the user sees the values of a function in rows. In the Matrix and Vector modes the user fills two matrices or vectors and chooses an operation. In the Base-N mode the user converts a whole number between binary, decimal and hexadecimal. In the Equation mode the user chooses a kind of equation and fills its numbers. Every box accepts an expression such as `1/2`. The user can press the keys or type on the keyboard. Pressing an operator after a result continues from that result. The page has a light and a dark theme and fits phone screens. The front end is HTML, CSS and JavaScript (`static/`). It sends each expression to the Python back end (`web.py`) as JSON, and the back end does every calculation. It uses the same messages as section 5.2. The address is in the README, and `docs/TECHNICAL.md` describes the API.
 
 ---
 
@@ -415,6 +419,7 @@ The web page looks like a calculator: a screen with the expression and the resul
 | FR-36 | #29 | `tests/test_web.py`, manual test on a computer and a phone screen |
 | FR-37 | #54 | `tests/test_steps.py`, `tests/test_web.py` |
 | FR-38, FR-39, FR-40 | Issue #58 | `tests/test_natural_input.py`, `tests/test_web.py` |
+| FR-41 | Issue #65 | `tests/test_web.py` |
 | NFR-02 | #1, #3 | `tests/test_cli.py` (every scenario ends with the calculator still running) |
 | NFR-04 | all | `.github/workflows/ci.yml` (job `test`) |
 | NFR-08 | #36 | `.github/workflows/ci.yml` (job `lint`) |

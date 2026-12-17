@@ -52,3 +52,6 @@ The last part of Phase 2 was planned on 12 December. GitHub shows when each pull
 | #57 | Arrange the website in a calmer layout | morabih1 | #60 |
 | #58 | Understand expressions as people write them | morabih1 | #61 |
 | #59 | Give the website a colorful design in light and dark | morabih1 | #62 |
+| #63 | The README says the website is down | morabih1 | #64 |
+| #65 | Add Base-N mode | anader2324 | #56 |
+| #67 | Keep the calculator screen empty until the user types | morabih1 | #68 |

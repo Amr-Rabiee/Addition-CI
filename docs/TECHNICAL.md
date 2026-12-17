@@ -79,6 +79,7 @@ The front end sends a `POST` request with JSON. The answer is JSON with status 2
 | `/api/table` | `{"f": "x ^ 2", "g": "", "start": 0, "end": 2, "step": 1, "angle": "deg"}` | `{"rows": [["0", "0"], ["1", "1"], ["2", "4"]]}` |
 | `/api/matrix` | `{"operation": "inverse", "a": [["1", "2"], ["3", "4"]]}` | `{"matrix": [["-2", "1"], ["1.5", "-0.5"]], "steps": [...]}` or `{"number": "-2", "steps": [...]}` |
 | `/api/vector` | `{"operation": "dot", "a": [["1", "2"]], "b": [["3", "4"]]}` | `{"number": "11"}`, `{"vector": [...]}`, or `{"degrees": "...", "radians": "..."}` |
+| `/api/base-n` | `{"base": "16", "value": "FF"}` | `{"binary": "11111111", "decimal": "255", "hex": "FF"}`, as strings so big numbers stay exact |
 | `/api/equation` | `{"type": "polynomial", "a": [["1", "-5", "6"]]}` or `{"type": "system", "a": [...]}` | `{"solutions": [["x₁", "2"], ["x₂", "3"]], "steps": [...]}` |
 
 Operations: `add`, `subtract`, `multiply`, `determinant`, `inverse`, `transpose`, `rank` for matrices (`determinant`, `inverse` and `rank` also send their steps), and `add`, `subtract`, `dot`, `cross`, `magnitude`, `unit`, `angle` for vectors.
@@ -95,7 +96,7 @@ A step is `{"text": "Divide row 1 by 2.", "matrix": [...], "split": 2}`. `matrix
 | --- | --- |
 | `modes.js` | Shows the mode named in the address, such as `#matrix`, and holds what the modes share, such as `callApi()` |
 | `app.js` | The keys, the keyboard, the memory, the history and the theme |
-| `graph.js`, `table.js`, `matrix.js`, `vector.js`, `equation.js` | One file for each mode |
+| `graph.js`, `table.js`, `matrix.js`, `vector.js`, `equation.js`, `base-n.js` | One file for each mode |
 | `sw.js`, `manifest.webmanifest` | Make the website installable. `sw.js` uses the newest files when there is a connection, and its saved copy when there is none. |
 
 The history is kept in the browser tab (`sessionStorage`), and the theme is kept in the browser (`localStorage`). The server stores nothing about visitors.
