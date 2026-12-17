@@ -26,6 +26,7 @@
   <script src="/matrix.js" defer></script>
   <script src="/vector.js" defer></script>
   <script src="/equation.js" defer></script>
+  <script src="/base-n.js" defer></script>
 </head>
 <body>
   <header>
@@ -40,6 +41,7 @@
     <a href="#matrix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3M10 9h.01M14 9h.01M10 15h.01M14 15h.01"/></svg><span>Matrix</span></a>
     <a href="#vector"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M11 5h8v8"/></svg><span>Vector</span></a>
     <a href="#equation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h7M4 16h7M14 6l6 6M20 6l-6 6M15 17h5M15 20h5"/></svg><span>Equation</span></a>
+    <a href="#base-n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l3-2v16M3 20h6M14 4h6v16h-6z"/></svg><span>Base-N</span></a>
   </nav>
 
   <main>
@@ -286,6 +288,30 @@
         <h3>Result</h3>
         <div class="result" role="status"></div>
       </div>
+      </div>
+    </section>
+
+    <section id="base-n" class="mode" aria-labelledby="base-title" hidden>
+      <h2 id="base-title">Base-N</h2>
+      <div class="work">
+        <form class="card stack">
+          <label>From
+            <select name="base">
+              <option value="10">Decimal (10)</option>
+              <option value="2">Binary (2)</option>
+              <option value="16">Hexadecimal (16)</option>
+            </select>
+          </label>
+          <label>Integer
+            <input name="value" value="255" maxlength="100" aria-describedby="base-help" autocomplete="off" spellcheck="false" required>
+          </label>
+          <small id="base-help">Enter an integer without a prefix. For example, hex FF equals decimal 255.</small>
+          <button class="go">Convert</button>
+        </form>
+        <div class="answer-card">
+          <h3>Result</h3>
+          <div class="result" role="status"></div>
+        </div>
       </div>
     </section>
   </main>
