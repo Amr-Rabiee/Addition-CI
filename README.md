@@ -187,6 +187,7 @@ The [Software Requirements Specification](docs/SRS.md) describes what the calcul
 | [UML diagrams](docs/uml/) | Use cases, sequences and classes |
 | [Milestones](docs/MILESTONES.md) | The goals, tasks and owners of each phase |
 | [Sprint log](docs/SPRINT_LOG.md) | What was finished in each sprint, and the problems found |
+| [Scrum notes](docs/SCRUM_NOTES.md) | The planning, stand-ups, reviews and retrospectives of each sprint |
 
 ### UML diagrams
 
