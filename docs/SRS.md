@@ -29,7 +29,7 @@ In scope:
 - Scientific functions: trigonometry in degrees or radians, logarithms, roots, factorial, and the constants pi and e.
 - Clear error messages instead of crashes for bad input.
 - A calculation history that the user can display.
-- A website with a front end in HTML, CSS and JavaScript, deployed automatically by CI. It has six modes: Calculate, Graph, Table, Matrix, Vector and Equation.
+- A website with a front end in HTML, CSS and JavaScript, deployed automatically by CI. It has seven modes: Calculate, Graph, Table, Matrix, Vector, Base-N and Equation.
 - Installing the website as an app on a phone or a computer.
 - Unit, integration and scenario tests, run automatically by GitHub Actions on every push and pull request.
 
@@ -135,6 +135,7 @@ Because the core logic is separate from the interfaces, the same operations serv
 | F18 | Solve quadratic and cubic equations, and systems of linear equations | 2 |
 | F19 | Install the website as an app on a phone or a computer | 2 |
 | F20 | Show the steps of the solution of equations and matrices | 2 |
+| F21 | Convert a whole number between binary, decimal and hexadecimal (Base-N) | 2 |
 
 ### 2.3 User characteristics
 
@@ -388,6 +389,13 @@ The web page looks like a calculator: a screen with the expression and the resul
 - **Main success scenario**: the user types `q`; the system prints `Goodbye!` and exits with status 0.
 - **Postcondition**: the process ends; the history is discarded.
 
+### UC-10 Convert a number between bases
+
+- **Actor**: user.
+- **Precondition**: the Base-N mode of the website is open.
+- **Main success scenario**: the user chooses hexadecimal, types `FF` and presses Convert; the system shows binary `11111111`, decimal `255` and hex `FF`.
+- **Alternate 1 - wrong digit**: the user chooses binary and types `102`; the system shows `Error: Enter a base-2 integer without a prefix`.
+
 ---
 
 ## 7. Traceability matrix
@@ -452,4 +460,4 @@ python -m unittest discover -s tests -v
 | --- | --- | --- |
 | 1 | A future version could keep the history between sessions by writing it to a file. It is out of scope now. | Whole team |
 | 2 | Scientific notation (`1e5`) is out of scope; a future version could add it. | Whole team |
-| 3 | A future version could add statistics, number bases and arithmetic with complex numbers. | Whole team |
+| 3 | A future version could add statistics and arithmetic with complex numbers. Number bases were added in the Base-N mode (#65). | Whole team |
