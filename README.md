@@ -194,6 +194,8 @@ The [Software Requirements Specification](docs/SRS.md) describes what the calcul
 Editable Draw.io sources and PNG previews are stored in [`docs/uml/`](docs/uml/).
 The diagrams cover the command line, the website with all its modes, the history, and error handling.
 
+anader2324 drew the three diagrams first (#25). Amr-Rabiee updated them for the new website modes (#52) and added the Base-N mode.
+
 #### Use-case diagram
 
 [Edit in Draw.io](docs/uml/use-case.drawio)
@@ -221,6 +223,16 @@ Website request:
 [Edit in Draw.io](docs/uml/class.drawio)
 
 ![Calculator class and module structure](docs/uml/class.png)
+
+## Team and contributions
+
+Each member worked on their own issues, on their own branches, and a teammate reviewed each pull request. The [milestones](docs/MILESTONES.md) list every task with its owner.
+
+| Member | Features | Documents and other work |
+| --- | --- | --- |
+| Amr-Rabiee | Calculator class, unit tests and CI (#12), CI demo fix (#16), web page (#26), live deployment (#27), several operations in one expression (#39), HTML/CSS/JavaScript front end (#40), scientific functions (#41), Graph (#42), Table (#43), Matrix (#44), Vector (#45) and Equation (#46) modes, steps of a solution (#55), install as an app (#51), natural input (#61), layout and colors (#60, #62) | Code style and coverage checks (#47, #48), UML update (#52), technical documentation and sprint log (#53), Scrum notes (#72, #76) |
+| anader2324 | Expression input (#13), power `^` (#23), square root (#24), Base-N mode (#56) | UML diagrams: use case, sequence and class (#25) |
+| LoaayAhmed | Overflow and `nan`/`inf` fix (#15), modulo `%` (#18), history (#19) | Windows instructions (#14), SRS (#20), README for Phase 2 (#22) |
 
 ## Continuous integration
 

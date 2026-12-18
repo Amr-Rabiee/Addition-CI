@@ -59,7 +59,7 @@
         <mxCell id="17" value="web.py" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;fillColor=#ecfdf5;" vertex="1" parent="1">
           <mxGeometry x="560" y="1000" width="400" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="18" value="application(environ, start_response)&#10;read_json, read_expression, read_calculator,&#10;read_x, read_matrix, read_vector&#10;api_calculate, api_graph, api_table,&#10;api_matrix, api_vector, api_equation&#10;main()" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;verticalAlign=top;spacing=10;fillColor=#ecfdf5;" vertex="1" parent="1">
+        <mxCell id="18" value="application(environ, start_response)&#10;read_json, read_expression, read_calculator,&#10;read_x, read_matrix, read_vector&#10;api_calculate, api_graph, api_table,&#10;api_matrix, api_vector, api_equation, api_base_n&#10;main()" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;verticalAlign=top;spacing=10;fillColor=#ecfdf5;" vertex="1" parent="1">
           <mxGeometry x="560" y="1040" width="400" height="125" as="geometry" />
         </mxCell>
         <mxCell id="19" value="ThreadingServer" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
@@ -83,7 +83,7 @@
         <mxCell id="23" value="static/  (runs in the browser)" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;fillColor=#ecfdf5;" vertex="1" parent="1">
           <mxGeometry x="1080" y="1000" width="360" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="24" value="index.html, style.css&#10;app.js: keys, memory, history, theme&#10;modes.js: mode bar, callApi(), steps&#10;graph.js, table.js, matrix.js,&#10;vector.js, equation.js&#10;sw.js, manifest.webmanifest" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;verticalAlign=top;spacing=10;fillColor=#ecfdf5;" vertex="1" parent="1">
+        <mxCell id="24" value="index.html, style.css&#10;app.js: keys, memory, history, theme&#10;modes.js: mode bar, callApi(), steps&#10;graph.js, table.js, matrix.js,&#10;vector.js, equation.js, base-n.js&#10;sw.js, manifest.webmanifest" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;verticalAlign=top;spacing=10;fillColor=#ecfdf5;" vertex="1" parent="1">
           <mxGeometry x="1080" y="1040" width="360" height="125" as="geometry" />
         </mxCell>
         <mxCell id="25" value="JSON over HTTP" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
@@ -148,6 +148,18 @@
         </mxCell>
         <mxCell id="38" value="equations.py also uses calculator.format_number" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=12;align=left;" vertex="1" parent="1">
           <mxGeometry x="1080" y="1440" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="39" value="«exception» InvalidExpression" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="466" width="320" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="40" value="+ hint, + example (a ValueError)" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="502" width="320" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="41" value="«raise»" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="970" y="484" as="sourcePoint" />
+            <mxPoint x="1120" y="484" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>

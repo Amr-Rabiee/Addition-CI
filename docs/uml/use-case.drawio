@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net">
   <diagram id="Use-cases" name="Use cases">
-    <mxGraphModel dx="1240" dy="1010" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="1010" math="0" shadow="0">
+    <mxGraphModel dx="1240" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -12,7 +12,7 @@
           <mxGeometry x="30" y="60" width="1180" height="30" as="geometry" />
         </mxCell>
         <mxCell id="4" value="Scientific and engineering calculator" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fillColor=none;verticalAlign=top;align=left;fontStyle=1;spacing=10;" vertex="1" parent="1">
-          <mxGeometry x="230" y="110" width="980" height="870" as="geometry" />
+          <mxGeometry x="230" y="110" width="980" height="960" as="geometry" />
         </mxCell>
         <mxCell id="5" value="User" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#ffffff;" vertex="1" parent="1">
           <mxGeometry x="70" y="440" width="60" height="110" as="geometry" />
@@ -103,6 +103,12 @@
         </mxCell>
         <mxCell id="34" value='A dashed arrow from "Show a clear error" means that the&#10;use case can end with an error, such as "The matrix must&#10;be square". The user can then correct the input.' style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;size=20;fillColor=#fffbeb;align=left;spacing=12;" vertex="1" parent="1">
           <mxGeometry x="760" y="820" width="420" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="Convert between number bases&#10;Base-N: binary, decimal, hex" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;ellipse;" vertex="1" parent="1">
+          <mxGeometry x="300" y="970" width="300" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;endArrow=none;exitX=1;exitY=0.4;exitPerimeter=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="5" target="34">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
